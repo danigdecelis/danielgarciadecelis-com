@@ -475,9 +475,18 @@ html{scroll-behavior:smooth}
       <div class="popup-caja">
         <button type="button" class="popup-cerrar" data-cerrar="1" aria-label="Cerrar">×</button>
         <span class="dg-label" style="margin-bottom: 22px;">antes de irte</span>
-        <h3 style="margin: 0 0 16px; font-family: var(--font-display); font-weight: 900; font-stretch: 80%; font-size: clamp(30px, 4vw, 44px); line-height: .95; letter-spacing: -.035em;">Tengo un <span class="dg-mark">regalo</span> para ti</h3>
-        <p style="margin: 0 0 26px; font-size: 17px; line-height: 1.6; color: var(--ink-muted);">Un diagnóstico gratuito de tu lista: en 3 minutos sabes si está viva, fría o dormida, cuánto está dejando de vender y qué campaña activarías primero.</p>
-        <a class="dg-btn dg-btn--primario" href="/lista/">haz clic aquí para recibirlo <span class="dg-arrow">→</span></a>
+        <h3 style="margin: 0 0 16px; font-family: var(--font-display); font-weight: 900; font-stretch: 80%; font-size: clamp(28px, 3.6vw, 40px); line-height: .98; letter-spacing: -.035em;">¿Te vas sin saber cuánto está dejando de vender <span class="dg-mark">tu lista</span>?</h3>
+        <p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: var(--ink-muted);">Te mando el diagnóstico al email y lo haces cuando tengas 3 minutos. Sabrás si tu lista está viva, fría o dormida y qué campaña activarías primero.</p>
+        <form class="dg-form js-lista-form" data-source="popup" novalidate>
+          <div class="dg-form__fila">
+            <input class="dg-input" type="email" name="email" placeholder="tu email" autocomplete="email" aria-label="Tu email" required>
+            <button class="dg-btn dg-btn--primario" type="submit">mándamelo <span class="dg-arrow">→</span></button>
+          </div>
+          <input type="text" name="web_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <span class="dg-form__nota">gratis · te das de baja con un clic · <a class="js-privacidad" href="/privacidad/" style="color:inherit">privacidad</a></span>
+          <span class="dg-form__ok popup-ok" hidden>Hecho. Te llega en unos minutos a tu email.</span>
+        </form>
+        <a class="dg-btn dg-btn--texto popup-ahora" href="/lista/" style="margin-top: 18px;">prefiero hacerlo ahora <span class="dg-arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -552,24 +561,53 @@ html{scroll-behavior:smooth}
 
   var caja = document.getElementById('popup-lista');
   if (!caja) return;
-  var CLAVE = 'dgc_lista_popup';
-  var visto = false;
-  try { visto = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
-  function marcar() { try { localStorage.setItem(CLAVE, '1'); } catch (e) {} }
+  // Popup de salida (30-nov-2026): una vez cada 7 días como mucho; nunca a quien ya dejó el email o ya fue al diagnóstico.
+  var CLAVE = 'dgc_popup_salida_visto', HECHO = 'dgc_popup_salida_hecho', SIETE_DIAS = 7 * 24 * 3600 * 1000;
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function bloqueado() {
+    if (leer(HECHO) === '1') return true;
+    var t = parseInt(leer(CLAVE) || '0', 10);
+    return t && (Date.now() - t) < SIETE_DIAS;
+  }
+  document.querySelectorAll('a[href^="/lista/"]').forEach(function (a) {
+    a.addEventListener('click', function () { guardar(HECHO, '1'); });
+  });
   function abrir() {
-    if (visto || !caja.hidden) return;
-    visto = true; marcar();
+    if (bloqueado() || !caja.hidden) return;
+    guardar(CLAVE, String(Date.now()));
     caja.hidden = false;
     document.body.style.overflow = 'hidden';
-    var campo = caja.querySelector('input');
-    if (campo) campo.focus();
+    if (window.dgcTrack) window.dgcTrack('popup_salida_visto', {});
   }
   function cerrar() {
     caja.hidden = true;
     document.body.style.overflow = '';
   }
+  // Ordenador: el ratón sale por arriba de la ventana.
   document.addEventListener('mouseout', function (e) {
     if (e.clientY <= 0 && !e.relatedTarget) abrir();
+  });
+  // Móvil: tras leer más de media página, sube rápido hacia arriba.
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+    var maxLeido = 0, ultY = window.scrollY, ultT = Date.now();
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, t = Date.now();
+      var alto = document.documentElement.scrollHeight - window.innerHeight;
+      if (alto > 0) maxLeido = Math.max(maxLeido, y / alto);
+      var dy = ultY - y, dt = t - ultT;
+      if (maxLeido > 0.5 && dy > 0 && dt > 0 && dy / dt > 1.2 && dy > 120) abrir();
+      ultY = y; ultT = t;
+    }, { passive: true });
+  }
+  var formPopup = caja.querySelector('form.js-lista-form');
+  if (formPopup) formPopup.addEventListener('submit', function () {
+    var campo = formPopup.querySelector('input[type="email"]');
+    if (!campo || !emailOk((campo.value || '').trim())) return;
+    guardar(HECHO, '1');
+    var ok = formPopup.querySelector('.popup-ok');
+    if (ok) ok.hidden = false;
+    setTimeout(cerrar, 2600);
   });
   caja.addEventListener('click', function (e) {
     if (e.target.hasAttribute('data-overlay') || e.target.closest('[data-cerrar]')) cerrar();
