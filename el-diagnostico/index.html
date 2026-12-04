@@ -79,8 +79,17 @@
   .fuga-dest { font-family: var(--mono); font-size: 12px; color: var(--tinta-2); margin: 10px 0 0; }
   .acciones { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 26px 0 0; }
   .aviso { font-size: 14px; color: var(--tinta-2); }
-  .aviso-serio { border-left: 4px solid var(--mark); padding: 2px 0 2px 18px; margin: 26px 0; }
-  .aviso-serio p { margin: 0 0 10px; } .aviso-serio p:last-child { margin: 0; font-weight: 600; }
+  .aviso-serio { border-left: 6px solid var(--mark); padding: 4px 0 4px 20px; margin: 30px 0; }
+  .aviso-serio p { margin: 0 0 12px; font-size: 17px; }
+  .aviso-serio .av-t { font-size: clamp(25px, 6vw, 32px); line-height: 1.1; font-weight: 800; font-stretch: 90%; margin: 0 0 14px; }
+  .aviso-serio .av-1 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+  .aviso-serio .av-f { font-size: 20px; font-weight: 800; margin: 16px 0 0; }
+  .compromiso { margin: 22px 0 0; border: 1px solid var(--line); background: var(--fondo-2); }
+  .compromiso summary { cursor: pointer; padding: 14px 18px; font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
+  .compromiso summary b { color: var(--tinta); }
+  .compromiso .cuerpo { padding: 4px 18px 18px; font-size: 15px; line-height: 1.55; }
+  .compromiso h3 { font-size: 19px; margin: 6px 0 10px; } .compromiso h4 { font-size: 15px; margin: 18px 0 6px; }
+  .compromiso p { margin: 0 0 8px; } .compromiso ol { margin: 0; padding-left: 20px; } .compromiso li { margin: 0 0 8px; }
   .legal { font-size: 13px; line-height: 1.5; color: var(--tinta-2); margin: 22px 0 0; }
   .legal a, .caja a.enl { color: inherit; }
   .field .opc { font-weight: 400; color: var(--tinta-2); }
@@ -270,6 +279,34 @@ function limpiar() {       // si cambia una respuesta, fuera las que ya no aplic
 }
 function partes() { const p = []; Q.filter(visible).forEach(q => { if (!p.includes(q.parte)) p.push(q.parte); }); return p; }
 
+/* Compromiso de confidencialidad (4-dic-2026). Adaptado de la plantilla «Compromiso de confidencialidad · Estudio de lista»
+   de Daniel (3-dic-2026) a lo que pasa de verdad con las respuestas de este diagnóstico. Sale plegado en la portada y junto al email. */
+const COMPROMISO = '<details class="compromiso noprint"><summary><b>Por cierto: si te preocupa la privacidad, este es mi compromiso contigo.</b> Ya lo he firmado. Tú no tienes que hacer nada.</summary><div class="cuerpo">' +
+  '<h3>Compromiso de confidencialidad</h3>' +
+  '<p><b>Quién se compromete:</b> Daniel García de Celis, en su propio nombre y en el de HIGH IMPACT SYSTEMS LLC (Wyoming, EE. UU.).</p>' +
+  '<p><b>Ante quién:</b> ante ti, desde el momento en que envías tus respuestas.</p>' +
+  '<p>Este compromiso no te obliga a nada y no tienes que firmarlo. El único que se obliga soy yo.</p>' +
+  '<h4>Qué considero confidencial</h4>' +
+  '<p>Todo lo que contestes en este diagnóstico y todo lo que salga en tu informe: tus cifras, tus ventas, tu lista, tus precios y tu forma de vender. También el simple hecho de que lo has hecho.</p>' +
+  '<h4>A qué me obligo</h4><ol>' +
+  '<li><b>Solo lo uso para tu diagnóstico</b> y, si me la pides, para mi lectura de tu caso. Para nada más.</li>' +
+  '<li><b>No se lo enseño ni se lo cuento a nadie.</b> Ni a otros clientes, ni a colegas, ni a tu competencia, ni a nadie de mi entorno.</li>' +
+  '<li><b>No hablo de ello en ningún sitio.</b> Ni en redes, ni en mi newsletter, ni en contenidos, ni en charlas, ni en propuestas a otros clientes. Tampoco con el nombre quitado ni con las cifras cambiadas. Solo podría hacerlo con tu permiso por escrito, y puedes no dármelo nunca.</li>' +
+  '<li><b>No digo que has hecho este diagnóstico ni que has hablado conmigo</b> sin tu permiso por escrito.</li>' +
+  '<li><b>No uso nada de lo que me cuentes en mi propio beneficio ni en el de otro cliente.</b></li>' +
+  '<li><b>Nadie más lo ve.</b> No tengo equipo ni colaboradores con acceso. Tus respuestas y tu informe se guardan en mi cuenta de Google, y para leer tu caso trabajo con un asistente de inteligencia artificial (Claude, de Anthropic), que opera bajo mi control y con estas mismas reglas. Tu nombre y tu email, y solo eso, están además en mi herramienta de email.</li></ol>' +
+  '<h4>Lo que sí hago con tu email</h4>' +
+  '<p>Mandarte tu informe y escribirte los emails de mi lista, como dice el aviso del formulario. Te das de baja cuando quieras.</p>' +
+  '<h4>Si quieres que lo borre</h4>' +
+  '<p>Me escribes a daniel@danielgarciadecelis.com y borro tus respuestas y tu informe. Te confirmo por escrito que está borrado.</p>' +
+  '<h4>Cuánto dura</h4>' +
+  '<p>No caduca. Me obliga mientras la información no sea pública por decisión tuya.</p>' +
+  '<h4>Lo único que queda fuera</h4>' +
+  '<p>Lo que ya sea público sin que yo haya tenido nada que ver, y lo que una ley o un juez me obligue a entregar. Si eso pasara, te avisaría antes, siempre que me lo permitieran.</p>' +
+  '<h4>Si lo incumplo</h4>' +
+  '<p>Respondo de los daños que te cause. Para cualquier reclamación valen la ley española y los juzgados de tu domicilio, sin que tengas que venir a los míos.</p>' +
+  '<p style="margin-top:16px"><b>Firmado:</b> Daniel García de Celis · HIGH IMPACT SYSTEMS LLC · 4 de diciembre de 2026</p></div></details>';
+
 /* =====================================================================
    PANTALLAS
    ===================================================================== */
@@ -292,17 +329,18 @@ async function pedirEnlace(b) {
 function portada(hayBorrador) {
   pantalla(
     '<h1>' + (nombre ? esc(nombre) + ', vamos a ver' : 'Vamos a ver') + ' <span class="mark">dónde se te escapa el dinero</span></h1>' +
-    '<p class="lead">Contestas unas preguntas sobre tu negocio y, al terminar, ves tu informe entero: tus fugas en orden de ataque, qué hacer con cada una, cuánto te cuestan cuando tus cifras permiten calcularlo y, si la solución está en El Desglose, en qué fase.</p>' +
-    '<div class="aviso-serio"><p><b>Un aviso antes de empezar.</b></p>' +
-    '<p>Este diagnóstico te pide un montón de datos. Por eso es bueno.</p>' +
-    '<p>Si lo rellenas deprisa y a ojo, vas a gastar unos 10 minutos para llevarte un resultado mediocre.</p>' +
-    '<p>Si te tomas en serio esos putos 10 minutos y pones tus números de verdad, te llevas un informe hecho con tu negocio y no con el de cualquiera.</p>' +
-    '<p>Dicho queda. Tú mismo.</p></div>' +
+    '<p class="lead">Contestas unas preguntas sobre tu negocio y, al terminar, ves tu informe entero: tus fugas ordenadas de la más urgente a la que puede esperar, qué hacer con cada una empezando esta misma semana y cuánto dinero te cuestan cuando tus cifras permiten calcularlo.</p>' +
+    '<div class="aviso-serio"><p class="av-t">¡Un aviso antes de empezar!</p>' +
+    '<p class="av-1">Te voy a preguntar un montón de cosas. Por eso este diagnóstico es tan bueno.</p>' +
+    '<p>Si lo rellenas sin cariño, vas a llevarte un resultado mediocre.</p>' +
+    '<p>Tardas el mismo tiempo tomándotelo en serio, y encima te llevas un informe como Dios manda, hecho a medida de tu negocio.</p>' +
+    '<p class="av-f">Dicho queda. Tú mismo.</p></div>' +
     '<div class="caja"><b>Para hacerlo bien</b><ul>' +
     '<li>Ten a mano los números de tu último lanzamiento o de tu embudo: registros, visitas a la página de ventas, ventas, ingresos y lo que invertiste en anuncios.</li>' +
     '<li>Si una cifra no la sabes, la marcas. El informe te dice de dónde sacarla.</li>' +
     (T ? '' : '<li>Es gratis. Tras las primeras preguntas te pido tu nombre y tu email: ahí te mando la copia del informe.</li>') +
     '<li>Se guarda solo en este navegador: si lo dejas a medias, vuelve a ' + (T ? 'abrir el enlace' : 'esta página') + ' desde aquí y sigues donde estabas.</li></ul></div>' +
+    (T ? '' : COMPROMISO) +
     '<div class="qnav" style="justify-content:flex-start;gap:22px"><button class="btn" data-a="empezar">' + (hayBorrador ? 'Seguir donde lo dejé' : 'Empezar') + '</button>' +
     (hayBorrador ? '<button class="btn-2" data-a="reiniciar">Empezar de cero</button>' : '') + '</div>' +
     (!T && ultimo() ? '<p class="aviso" style="margin-top:26px">¿Ya lo hiciste en este navegador? <a class="enl" style="color:inherit" href="?t=' + encodeURIComponent(ultimo().t) + '&k=' + encodeURIComponent(ultimo().k) + '">Abre tu informe</a>. Si fue en otro, <a style="color:inherit" href="?recuperar">recupera tu enlace</a>.</p>' : ''));
@@ -419,7 +457,7 @@ function datos() {
     '<div class="field"><label class="l" for="g-email">Email</label><input type="text" id="g-email" inputmode="email" autocomplete="email" maxlength="200" placeholder="tu@email.com" value="' + esc(gEmail) + '"></div>' +
     '</div><div class="err" id="qerr"></div>' +
     '<div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="registrar">Seguir</button></div>' +
-    '<p class="legal">Tus datos se usan para entregarte este diagnóstico, para mi lectura de tu caso si la pides y para enviarte los emails de mi lista, con contenido y ofertas. Te das de baja cuando quieras. Nada de cesión a terceros. <a href="/privacidad/">Más info</a>.</p>');
+    '<p class="legal">Tus datos se usan para entregarte este diagnóstico, para mi lectura de tu caso si la pides y para enviarte los emails de mi lista, con contenido y ofertas. Te das de baja cuando quieras. Nada de cesión a terceros. <a href="/privacidad/">Más info</a>.</p>' + COMPROMISO);
   guardar();
   ping('capture');
 }
