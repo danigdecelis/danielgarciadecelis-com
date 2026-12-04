@@ -116,7 +116,6 @@
    ===================================================================== */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3AAphfbVzTrNN6C9NNlioiaqs5_n4tSWsSj3ory8sbljrJgOfCZkSuDVwoSq3yJQhsQ/exec';   // URL /exec del Apps Script de El Diagnóstico (se pone al desplegarlo)
 const AVISO_URL = 'https://script.google.com/macros/s/AKfycbydQsYJmELssd2TC4YWMafMf9zI6NxwJGRLJVCzWYWCSCHL666GvfEdXiaPTLUtgl9s/exec';   // Apps Script de leads: guarda la fila y avisa a Daniel por email (el mismo que usaba /diagnostico/)
-const WA_NUMBER = '34628347382';
 
 const QS = new URLSearchParams(location.search);
 const T = QS.get('t') || '', K = QS.get('k') || '';
@@ -560,13 +559,9 @@ async function enviar(boton) {
   boton.disabled = false; boton.textContent = 'Ver mi diagnóstico';
 }
 function informe(html, copia, res) {
-  /* La oferta de lectura personal, como en /diagnostico/: por WhatsApp, con su resultado ya escrito en el mensaje. */
-  const msg = 'Hola Daniel, soy ' + (nombre || '') + '. Acabo de hacer el diagnóstico' + (res && res.fuga ? ' (Nivel ' + res.nivel + '/5, ' + res.fuga + ')' : '') + '. Quiero tu lectura de mi caso.';
+  /* El único cierre es el del propio informe (4-dic-2026): el botón de WhatsApp de «Hasta dónde llega este informe», que pinta el servidor. */
   pantalla(html + '<div class="acciones"><button class="btn" data-a="pdf">Guardar en PDF</button>' +
-    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe durante 30 días. Después se borra solo, como dice mi compromiso' + (copia ? ', y te queda la copia de tu email' : '') + '.</span></div>' +
-    '<div class="caja noprint" style="margin-top:34px"><b>Si quieres, te doy mi lectura personal.</b>' +
-    '<p style="margin:8px 0 0">Me mandas tu resultado por WhatsApp y te digo qué palanca tocaría primero en tu caso concreto. En menos de 24h.</p>' +
-    '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg) + '">Pedir mi lectura por WhatsApp</a></div>');
+    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe durante 30 días. Después se borra solo, como dice mi compromiso' + (copia ? ', y te queda la copia de tu email' : '') + '.</span></div>');
 }
 const revocado = () => mensaje('Este enlace ya no está activo', 'Este enlace se ha desactivado. Si crees que es un error, escríbeme a daniel@danielgarciadecelis.com.');
 
