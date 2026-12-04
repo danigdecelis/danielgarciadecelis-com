@@ -86,7 +86,7 @@
   .aviso-serio .av-f { font-size: 20px; font-weight: 800; margin: 16px 0 0; }
   .compromiso { margin: 22px 0; border: 1px solid var(--line); background: var(--fondo-2); }
   .compromiso summary { cursor: pointer; padding: 14px 18px; font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
-  .compromiso summary b { color: var(--tinta); }
+  .compromiso summary b { color: var(--tinta); } .compromiso summary .sub { display: block; margin: 4px 0 0 18px; }
   .compromiso .cuerpo { padding: 4px 18px 18px; font-size: 15px; line-height: 1.55; }
   .compromiso h3 { font-size: 19px; margin: 6px 0 10px; } .compromiso h4 { font-size: 15px; margin: 18px 0 6px; }
   .compromiso p { margin: 0 0 8px; } .compromiso ol { margin: 0; padding-left: 20px; } .compromiso li { margin: 0 0 8px; }
@@ -281,7 +281,7 @@ function partes() { const p = []; Q.filter(visible).forEach(q => { if (!p.includ
 
 /* Compromiso de confidencialidad (4-dic-2026). Adaptado de la plantilla «Compromiso de confidencialidad · Estudio de lista»
    de Daniel (3-dic-2026) a lo que pasa de verdad con las respuestas de este diagnóstico. Sale plegado en la portada y junto al email. */
-const COMPROMISO = '<details class="compromiso noprint"><summary><b>Por cierto: si te preocupa la privacidad, este es mi compromiso contigo.</b> Ya lo he firmado. Tú no tienes que hacer nada.</summary><div class="cuerpo">' +
+const COMPROMISO = '<details class="compromiso noprint"><summary><b>Por cierto: si te preocupa la privacidad, este es mi compromiso contigo.</b><span class="sub">Ya lo he firmado. Tú no tienes que hacer nada.</span></summary><div class="cuerpo">' +
   '<h3>Compromiso de confidencialidad</h3>' +
   '<p><b>Quién se compromete:</b> Daniel García de Celis, en su propio nombre y en el de HIGH IMPACT SYSTEMS LLC (Wyoming, EE. UU.).</p>' +
   '<p><b>Ante quién:</b> ante ti, desde el momento en que envías tus respuestas.</p>' +
