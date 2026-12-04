@@ -84,7 +84,7 @@
   .aviso-serio .av-t { font-size: clamp(25px, 6vw, 32px); line-height: 1.1; font-weight: 800; font-stretch: 90%; margin: 0 0 14px; }
   .aviso-serio .av-1 { font-size: 20px; line-height: 1.4; font-weight: 600; }
   .aviso-serio .av-f { font-size: 20px; font-weight: 800; margin: 16px 0 0; }
-  .compromiso { margin: 22px 0 0; border: 1px solid var(--line); background: var(--fondo-2); }
+  .compromiso { margin: 22px 0; border: 1px solid var(--line); background: var(--fondo-2); }
   .compromiso summary { cursor: pointer; padding: 14px 18px; font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
   .compromiso summary b { color: var(--tinta); }
   .compromiso .cuerpo { padding: 4px 18px 18px; font-size: 15px; line-height: 1.55; }
@@ -329,18 +329,17 @@ async function pedirEnlace(b) {
 function portada(hayBorrador) {
   pantalla(
     '<h1>' + (nombre ? esc(nombre) + ', vamos a ver' : 'Vamos a ver') + ' <span class="mark">dónde se te escapa el dinero</span></h1>' +
-    '<p class="lead">Contestas unas preguntas sobre tu negocio y, al terminar, ves tu informe entero: tus fugas ordenadas de la más urgente a la que puede esperar, qué hacer con cada una empezando esta misma semana y cuánto dinero te cuestan cuando tus cifras permiten calcularlo.</p>' +
     '<div class="aviso-serio"><p class="av-t">¡Un aviso antes de empezar!</p>' +
     '<p class="av-1">Te voy a preguntar un montón de cosas. Por eso este diagnóstico es tan bueno.</p>' +
     '<p>Si lo rellenas sin cariño, vas a llevarte un resultado mediocre.</p>' +
     '<p>Tardas el mismo tiempo tomándotelo en serio, y encima te llevas un informe como Dios manda, hecho a medida de tu negocio.</p>' +
     '<p class="av-f">Dicho queda. Tú mismo.</p></div>' +
+    (T ? '' : COMPROMISO) +
     '<div class="caja"><b>Para hacerlo bien</b><ul>' +
     '<li>Ten a mano los números de tu último lanzamiento o de tu embudo: registros, visitas a la página de ventas, ventas, ingresos y lo que invertiste en anuncios.</li>' +
     '<li>Si una cifra no la sabes, la marcas. El informe te dice de dónde sacarla.</li>' +
     (T ? '' : '<li>Es gratis. Tras las primeras preguntas te pido tu nombre y tu email: ahí te mando la copia del informe.</li>') +
     '<li>Se guarda solo en este navegador: si lo dejas a medias, vuelve a ' + (T ? 'abrir el enlace' : 'esta página') + ' desde aquí y sigues donde estabas.</li></ul></div>' +
-    (T ? '' : COMPROMISO) +
     '<div class="qnav" style="justify-content:flex-start;gap:22px"><button class="btn" data-a="empezar">' + (hayBorrador ? 'Seguir donde lo dejé' : 'Empezar') + '</button>' +
     (hayBorrador ? '<button class="btn-2" data-a="reiniciar">Empezar de cero</button>' : '') + '</div>' +
     (!T && ultimo() ? '<p class="aviso" style="margin-top:26px">¿Ya lo hiciste en este navegador? <a class="enl" style="color:inherit" href="?t=' + encodeURIComponent(ultimo().t) + '&k=' + encodeURIComponent(ultimo().k) + '">Abre tu informe</a>. Si fue en otro, <a style="color:inherit" href="?recuperar">recupera tu enlace</a>.</p>' : ''));
