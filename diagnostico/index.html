@@ -2295,9 +2295,8 @@
     /* Alta en la lista (3-dic-2026): solo la versión pública. Wildmail, formulario 9: lista Newsletter + etiqueta
        de quien ha hecho el diagnóstico gratuito. Mismos campos de origen que el resto de puertas (js/origen.js):
        utm_* (3-7), Primer origen (8) y Página de alta (9). */
-    /* APAGADA hasta borrar en Wildmail las automatizaciones 17 y 29, que se disparan con el formulario 9 y mandarían
-       el informe de lista antiguo. Mientras tanto el lead no se pierde: llega a la hoja y al email de Daniel (SUBMIT_URL). */
-    const ALTA_WILDMAIL = false;
+    /* Encendida el 3-dic-2026, con las automatizaciones 17 y 29 de Wildmail ya borradas. */
+    const ALTA_WILDMAIL = true;
     function altaLista(name, email){
       if(!ALTA_WILDMAIL || AUDIT || ONB) return;
       try{
