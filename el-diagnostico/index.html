@@ -486,7 +486,7 @@ async function enviarGratis(boton) {
   try {
     const r = await llamar({ accion: 'gratis', nombre: gNombre, email: gEmail, A, AL, moneda });
     if (r.ok) {
-      avisar(r);
+      avisar(r); marcarTerminado(gEmail);
       borrar(); try { localStorage.setItem(KEY_ULT, JSON.stringify({ t: r.t, k: r.k })); } catch (e) {}
       try { history.replaceState(null, '', location.pathname + '?t=' + encodeURIComponent(r.t) + '&k=' + encodeURIComponent(r.k)); } catch (e) {}
       nombre = gNombre;
@@ -518,6 +518,15 @@ function altaLista(name, email){
     fetch('https://danigdecelis.activehosted.com/proc.php', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:d.toString()}).catch(()=>{});
     if(window.dgcTrack) window.dgcTrack('lead', {source:'diagnostico', regalo:'diagnostico-negocio'});
   }catch(e){}
+}
+/* Señal de «terminado» (4-dic-2026): el formulario 12 de Wildmail solo pone la etiqueta diagnostico-terminado,
+   para que los emails de retomar no escriban a quien ya ha visto su informe. */
+function marcarTerminado(email) {
+  try {
+    const d = new URLSearchParams();
+    d.append('u','12'); d.append('f','12'); d.append('s',''); d.append('c','0'); d.append('m','0'); d.append('act','sub'); d.append('v','2'); d.append('email', email);
+    fetch('https://danigdecelis.activehosted.com/proc.php', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:d.toString()}).catch(()=>{});
+  } catch (e) {}
 }
 /* Aviso a Daniel, como hasta ahora: el script de leads guarda la fila y le reenvía el brief que monta la página. */
 function avisar(r) {
