@@ -114,7 +114,7 @@ const T = QS.get('t') || '', K = QS.get('k') || '';
 const $app = document.getElementById('app');
 /* Pasos del cuestionario (4-dic-2026): como hacía /diagnostico/, cada paso se apunta en la hoja «Eventos Quiz» del script de leads,
    sin datos personales, para ver dónde se abandona. Solo en la entrada gratuita. */
-const SID = Math.random().toString(36).slice(2, 10), _evSent = {};
+const SID = Array.from({ length: 8 }, () => Math.floor(Math.random() * 16).toString(16)).join(''), _evSent = {};   // hexadecimal a propósito: Google contesta 400 a un «sid» que no lo sea, y el paso se pierde
 function ping(ev, step, pos) {
   try {
     if (T) return; const k = ev + ':' + (step || ''); if (_evSent[k]) return; _evSent[k] = 1;
