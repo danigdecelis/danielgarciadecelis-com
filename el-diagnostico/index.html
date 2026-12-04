@@ -79,6 +79,8 @@
   .fuga-dest { font-family: var(--mono); font-size: 12px; color: var(--tinta-2); margin: 10px 0 0; }
   .acciones { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 26px 0 0; }
   .aviso { font-size: 14px; color: var(--tinta-2); }
+  .aviso-serio { border-left: 4px solid var(--mark); padding: 2px 0 2px 18px; margin: 26px 0; }
+  .aviso-serio p { margin: 0 0 10px; } .aviso-serio p:last-child { margin: 0; font-weight: 600; }
   .legal { font-size: 13px; line-height: 1.5; color: var(--tinta-2); margin: 22px 0 0; }
   .legal a, .caja a.enl { color: inherit; }
   .field .opc { font-weight: 400; color: var(--tinta-2); }
@@ -110,6 +112,15 @@ const WA_NUMBER = '34628347382';
 const QS = new URLSearchParams(location.search);
 const T = QS.get('t') || '', K = QS.get('k') || '';
 const $app = document.getElementById('app');
+/* Pasos del cuestionario (4-dic-2026): como hacía /diagnostico/, cada paso se apunta en la hoja «Eventos Quiz» del script de leads,
+   sin datos personales, para ver dónde se abandona. Solo en la entrada gratuita. */
+const SID = Math.random().toString(36).slice(2, 10), _evSent = {};
+function ping(ev, step, pos) {
+  try {
+    if (T) return; const k = ev + ':' + (step || ''); if (_evSent[k]) return; _evSent[k] = 1;
+    fetch(AVISO_URL + '?ev=' + ev + '&sid=' + SID + '&tool=el-diagnostico' + (step ? '&step=' + encodeURIComponent(step) : '') + (pos ? '&pos=' + pos : ''), { mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 /* =====================================================================
@@ -242,8 +253,8 @@ let A = {}, AL = {}, path = [], cur = -1, moneda = '$', nombre = '', pendiente =
 const KEY = 'el-diagnostico:' + T;                 // sin enlace personal (entrada gratuita) la clave es 'el-diagnostico:'
 const KEY_ULT = 'el-diagnostico:ultimo';           // enlace personal del último informe hecho en este navegador
 const ultimo = () => { try { const u = JSON.parse(localStorage.getItem(KEY_ULT) || 'null'); return u && u.t && u.k ? u : null; } catch (e) { return null; } };
-let gNombre = '', gEmail = '', gWa = '', altaHecha = false;
-const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify({A, AL, path, cur, moneda})); } catch (e) {} };
+let gNombre = '', gEmail = '', gWa = '', registrado = false;   // registrado: ya dejó nombre y email (tras el primer bloque)
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify({A, AL, path, cur, moneda, g: {n: gNombre, e: gEmail, r: registrado}})); } catch (e) {} };
 const cargar = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 const borrar = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
 
@@ -282,11 +293,15 @@ function portada(hayBorrador) {
   pantalla(
     '<h1>' + (nombre ? esc(nombre) + ', vamos a ver' : 'Vamos a ver') + ' <span class="mark">dónde se te escapa el dinero</span></h1>' +
     '<p class="lead">Contestas unas preguntas sobre tu negocio y, al terminar, ves tu informe entero: tus fugas en orden de ataque, qué hacer con cada una, cuánto te cuestan cuando tus cifras permiten calcularlo y, si la solución está en El Desglose, en qué fase.</p>' +
-    '<div class="caja"><b>Antes de empezar</b><ul>' +
-    '<li>Son unos 10-15 minutos.</li>' +
+    '<div class="aviso-serio"><p><b>Un aviso antes de empezar.</b></p>' +
+    '<p>Este diagnóstico te pide un montón de datos. Por eso es bueno.</p>' +
+    '<p>Si lo rellenas deprisa y a ojo, vas a gastar unos 10 minutos para llevarte un resultado mediocre.</p>' +
+    '<p>Si te tomas en serio esos putos 10 minutos y pones tus números de verdad, te llevas un informe hecho con tu negocio y no con el de cualquiera.</p>' +
+    '<p>Dicho queda. Tú mismo.</p></div>' +
+    '<div class="caja"><b>Para hacerlo bien</b><ul>' +
     '<li>Ten a mano los números de tu último lanzamiento o de tu embudo: registros, visitas a la página de ventas, ventas, ingresos y lo que invertiste en anuncios.</li>' +
     '<li>Si una cifra no la sabes, la marcas. El informe te dice de dónde sacarla.</li>' +
-    (T ? '' : '<li>Es gratis. Antes de enseñarte el informe te pido tu nombre y tu email: ahí te mando la copia.</li>') +
+    (T ? '' : '<li>Es gratis. Tras las primeras preguntas te pido tu nombre y tu email: ahí te mando la copia del informe.</li>') +
     '<li>Se guarda solo en este navegador: si lo dejas a medias, vuelve a ' + (T ? 'abrir el enlace' : 'esta página') + ' desde aquí y sigues donde estabas.</li></ul></div>' +
     '<div class="qnav" style="justify-content:flex-start;gap:22px"><button class="btn" data-a="empezar">' + (hayBorrador ? 'Seguir donde lo dejé' : 'Empezar') + '</button>' +
     (hayBorrador ? '<button class="btn-2" data-a="reiniciar">Empezar de cero</button>' : '') + '</div>' +
@@ -325,12 +340,15 @@ function pregunta() {
   }
   pantalla(h);
   guardar();
+  ping('q', q.id, Q.filter(visible).indexOf(q) + 1);
 }
 const campos = q => q.nums.filter(f => !f.show || f.show(A));
 
 function avanzar() {
   limpiar();
   const idx = siguienteIdx(path[cur]);
+  /* Entrada gratuita: nombre y email al acabar el primer bloque («Tu negocio»), para que quien abandone después ya esté en la lista. */
+  if (!T && !registrado && (idx < 0 || (Q[path[cur]].parte === 'Tu negocio' && Q[idx].parte !== 'Tu negocio'))) return datos();
   if (idx < 0) return final();
   path = path.slice(0, cur + 1); path.push(idx); cur++;
   pregunta();
@@ -385,34 +403,48 @@ async function llamar(cuerpo) {
   return r.json();
 }
 function final() {
-  if (!T) return datos();                                        // entrada gratuita: nombre y email antes del informe
+  if (!T) return finalGratis();                                  // entrada gratuita: el nombre y el email ya se pidieron tras el primer bloque
   pantalla('<div class="parte"><span>Listo</span></div><div class="qtext">Ya está. ¿Vemos tu diagnóstico?</div>' +
     '<p class="qsub">Al enviarlo se calcula tu informe con tus respuestas y te llega una copia por email. Después ya no se puede cambiar, así que si quieres repasar algo, este es el momento.</p>' +
     '<div class="err" id="qerr"></div><div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="enviar">Ver mi diagnóstico</button></div>');
   guardar();
 }
-/* Entrada gratuita (3-dic-2026): se piden nombre y email ANTES de enseñar el informe. */
+/* Entrada gratuita. Nombre y email se piden tras el primer bloque (4-dic-2026; el 3-dic iban al final): siempre ANTES del informe.
+   Al darlos: alta en la lista y medición. El informe y el aviso a Daniel llegan al terminar. */
 function datos() {
-  pantalla('<div class="parte"><span>Último paso</span></div><div class="qtext">Tu diagnóstico está listo. ¿A quién se lo entrego?</div>' +
-    '<p class="qsub">Al enviar se calcula tu informe con tus respuestas: lo ves entero aquí, en pantalla, y te llega una copia a tu email. Después ya no se puede cambiar, así que si quieres repasar algo, este es el momento.</p>' +
+  pantalla('<div class="parte"><span>Antes de seguir</span></div><div class="qtext">¿A quién le entrego el informe?</div>' +
+    '<p class="qsub">Cuando termines lo ves entero aquí, en pantalla, y te mando una copia a este email. Lo que queda son las preguntas que de verdad afinan el resultado.</p>' +
     '<div class="numgrid">' +
     '<div class="field"><label class="l" for="g-nombre">Nombre</label><input type="text" id="g-nombre" autocomplete="given-name" maxlength="80" placeholder="Tu nombre" value="' + esc(gNombre) + '"></div>' +
     '<div class="field"><label class="l" for="g-email">Email</label><input type="text" id="g-email" inputmode="email" autocomplete="email" maxlength="200" placeholder="tu@email.com" value="' + esc(gEmail) + '"></div>' +
-    '<div class="field"><label class="l" for="g-wa">WhatsApp <span class="opc">· opcional, solo si quieres mi lectura personal de tu caso: te la mando por aquí</span></label><input type="text" id="g-wa" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+34 600 000 000" value="' + esc(gWa) + '"></div>' +
     '</div><div class="err" id="qerr"></div>' +
-    '<div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="gratis">Ver mi diagnóstico</button></div>' +
+    '<div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="registrar">Seguir</button></div>' +
     '<p class="legal">Tus datos se usan para entregarte este diagnóstico, para mi lectura de tu caso si la pides y para enviarte los emails de mi lista, con contenido y ofertas. Te das de baja cuando quieras. Nada de cesión a terceros. <a href="/privacidad/">Más info</a>.</p>');
   guardar();
+  ping('capture');
 }
-async function enviarGratis(boton) {
+function registrar() {
   gNombre = (document.getElementById('g-nombre').value || '').replace(/\s+/g, ' ').trim();
   gEmail = (document.getElementById('g-email').value || '').trim();
-  gWa = (document.getElementById('g-wa').value || '').trim();
   if (!gNombre) return error('Escribe tu nombre.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(gEmail)) return error('Revisa el email, no parece válido.');
+  registrado = true; guardar();
+  altaLista(gNombre, gEmail); ping('email');
+  avanzar();
+}
+function finalGratis() {
+  pantalla('<div class="parte"><span>Listo</span></div><div class="qtext">Ya está. ¿Vemos tu diagnóstico?</div>' +
+    '<p class="qsub">Al enviarlo se calcula tu informe con tus respuestas: lo ves aquí y te llega una copia a ' + esc(gEmail) + '. Después ya no se puede cambiar, así que si quieres repasar algo, este es el momento.</p>' +
+    '<div class="numgrid"><div class="field"><label class="l" for="g-wa">WhatsApp <span class="opc">· opcional, solo si quieres mi lectura personal de tu caso: te la mando por aquí</span></label><input type="text" id="g-wa" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+34 600 000 000" value="' + esc(gWa) + '"></div></div>' +
+    '<div class="err" id="qerr"></div><div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="gratis">Ver mi diagnóstico</button></div>');
+  guardar();
+  ping('final');
+}
+async function enviarGratis(boton) {
+  gWa = (document.getElementById('g-wa').value || '').trim();
   document.getElementById('qerr').style.display = 'none';
   boton.disabled = true; boton.textContent = 'Calculando tu diagnóstico…';
-  if (!altaHecha) { altaHecha = true; altaLista(gNombre, gEmail); }   // una sola alta aunque reintente
+  ping('submit');
   try {
     const r = await llamar({ accion: 'gratis', nombre: gNombre, email: gEmail, A, AL, moneda });
     if (r.ok) {
@@ -422,8 +454,7 @@ async function enviarGratis(boton) {
       nombre = gNombre;
       return informe(r.html, r.copia !== false, r.resumen);
     }
-    if (r.motivo === 'email') error('Revisa el email, no parece válido.');
-    else if (r.motivo === 'limite') error('Ya has pedido varios diagnósticos seguidos con este email. Tienes las copias en tu correo; si quieres hacer otro, prueba dentro de una hora.');
+    if (r.motivo === 'limite') error('Ya has pedido varios diagnósticos seguidos con este email. Tienes las copias en tu correo; si quieres hacer otro, prueba dentro de una hora.');
     else error('No se ha podido calcular. Tus respuestas siguen guardadas: vuelve a intentarlo en un momento.');
   } catch (e) { error('No se ha podido enviar (¿sin conexión?). Tus respuestas siguen guardadas: vuelve a intentarlo.'); }
   boton.disabled = false; boton.textContent = 'Ver mi diagnóstico';
@@ -497,13 +528,14 @@ const revocado = () => mensaje('Este enlace ya no está activo', 'Este enlace se
 $app.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, q = cur >= 0 ? Q[path[cur]] : null;
-  if (a === 'empezar') { if (cur < 0) { path = [siguienteIdx(-1)]; cur = 0; } return pregunta(); }
-  if (a === 'reiniciar') { borrar(); A = {}; AL = {}; path = []; cur = -1; return portada(false); }
+  if (a === 'empezar') { ping('start'); if (cur < 0) { path = [siguienteIdx(-1)]; cur = 0; } return pregunta(); }
+  if (a === 'reiniciar') { borrar(); A = {}; AL = {}; path = []; cur = -1; gNombre = gEmail = gWa = ''; registrado = false; return portada(false); }
   if (a === 'moneda') { moneda = b.dataset.v; return pregunta(); }
   if (a === 'atras') {                                                                             // desde la pantalla final vuelve a la última pregunta
-    const g = document.getElementById('g-nombre');
-    if (g) { gNombre = g.value.trim(); gEmail = document.getElementById('g-email').value.trim(); gWa = document.getElementById('g-wa').value.trim(); }
-    return document.querySelector('[data-a=enviar],[data-a=gratis]') ? pregunta() : atras();
+    const g = document.getElementById('g-nombre'), w = document.getElementById('g-wa');
+    if (g) { gNombre = g.value.trim(); gEmail = document.getElementById('g-email').value.trim(); }
+    if (w) gWa = w.value.trim();
+    return document.querySelector('[data-a=enviar],[data-a=gratis],[data-a=registrar]') ? pregunta() : atras();
   }
   if (a === 'opt') {                     // un solo avance por pregunta aunque pulse dos veces seguidas
     if (pendiente) return; pendiente = true;
@@ -519,12 +551,14 @@ $app.addEventListener('click', ev => {
   if (a === 'nums') return guardarNums();
   if (a === 'enviar') return enviar(b);
   if (a === 'gratis') return enviarGratis(b);
+  if (a === 'registrar') return registrar();
   if (a === 'recuperar') return pedirEnlace(b);
   if (a === 'pdf') return window.print();
 });
 $app.addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.id === 'rec-email') { const b = document.querySelector('[data-a=recuperar]'); if (b && !b.disabled) pedirEnlace(b); }
-  if (ev.key === 'Enter' && /^g-(nombre|email|wa)$/.test(ev.target.id)) { const b = document.querySelector('[data-a=gratis]'); if (b && !b.disabled) enviarGratis(b); }
+  if (ev.key === 'Enter' && /^g-(nombre|email)$/.test(ev.target.id)) registrar();
+  if (ev.key === 'Enter' && ev.target.id === 'g-wa') { const b = document.querySelector('[data-a=gratis]'); if (b && !b.disabled) enviarGratis(b); }
 });
 $app.addEventListener('change', ev => {
   const c = ev.target; if (c.dataset.a !== 'nose') return;
@@ -538,7 +572,7 @@ $app.addEventListener('change', ev => {
   if (QS.has('recuperar')) return recuperar('Recupera tu enlace', 'Escribe el email con el que hiciste el diagnóstico y te reenvío tu enlace personal a ese mismo email.');
   if (!T && !K) {                                                // entrada gratuita: sin enlace personal, se empieza aquí mismo
     const b0 = cargar();
-    if (b0 && b0.path && b0.path.length) { A = b0.A || {}; AL = b0.AL || {}; path = b0.path; cur = Math.min(b0.cur, path.length - 1); moneda = b0.moneda || '$'; return portada(true); }
+    if (b0 && b0.path && b0.path.length) { A = b0.A || {}; AL = b0.AL || {}; path = b0.path; cur = Math.min(b0.cur, path.length - 1); moneda = b0.moneda || '$'; if (b0.g) { gNombre = b0.g.n || ''; gEmail = b0.g.e || ''; registrado = !!b0.g.r; } return portada(true); }
     return portada(false);
   }
   if (!T || !K) return recuperar('Este enlace no está completo', 'Abre el enlace tal cual te llegó por email, sin recortarlo. Si no lo encuentras, escribe aquí el email con el que hiciste el diagnóstico y te lo reenvío.');
