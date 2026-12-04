@@ -8,8 +8,9 @@
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/assets/logo/favicon-64.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/js/analytics.js" defer></script>
 <style>
-  /* El Diagnóstico · escalón 2 de Mi Funnel. Sistema visual de la landing de venta: blanco, negro y amarillo.
+  /* El Diagnóstico · desde el 3-dic-2026, el regalo de la home (antes, escalón 2 de pago). Blanco, negro y amarillo.
      Esta página solo pregunta y pinta: el motor que calcula el informe vive en el Apps Script (privado). */
   :root {
     --fondo: #FFFFFF; --fondo-2: #FAFAF8; --fondo-3: #F4F3EF;
@@ -78,6 +79,10 @@
   .fuga-dest { font-family: var(--mono); font-size: 12px; color: var(--tinta-2); margin: 10px 0 0; }
   .acciones { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 26px 0 0; }
   .aviso { font-size: 14px; color: var(--tinta-2); }
+  .legal { font-size: 13px; line-height: 1.5; color: var(--tinta-2); margin: 22px 0 0; }
+  .legal a, .caja a.enl { color: inherit; }
+  .field .opc { font-weight: 400; color: var(--tinta-2); }
+  a.btn { display: inline-block; text-decoration: none; margin-top: 14px; }
 
   @media print {
     .top, .acciones, .noprint { display: none !important; }
@@ -99,6 +104,8 @@
    CONFIGURACIÓN
    ===================================================================== */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3AAphfbVzTrNN6C9NNlioiaqs5_n4tSWsSj3ory8sbljrJgOfCZkSuDVwoSq3yJQhsQ/exec';   // URL /exec del Apps Script de El Diagnóstico (se pone al desplegarlo)
+const AVISO_URL = 'https://script.google.com/macros/s/AKfycbydQsYJmELssd2TC4YWMafMf9zI6NxwJGRLJVCzWYWCSCHL666GvfEdXiaPTLUtgl9s/exec';   // Apps Script de leads: guarda la fila y avisa a Daniel por email (el mismo que usaba /diagnostico/)
+const WA_NUMBER = '34628347382';
 
 const QS = new URLSearchParams(location.search);
 const T = QS.get('t') || '', K = QS.get('k') || '';
@@ -108,7 +115,7 @@ const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'
 /* =====================================================================
    PREGUNTAS
    Las mismas del motor (ids y valores), con cifras exactas donde el cálculo las usa.
-   parte: la sección que ve el comprador; show: cuándo aparece.
+   parte: la sección que ve quien lo hace; show: cuándo aparece.
    ===================================================================== */
 const LZ = a => a.venta === 'lanz' || a.venta === 'ambos';
 const EV = a => a.evergreen === 'si_vende' || a.evergreen === 'si_nose';
@@ -232,7 +239,10 @@ const Q = [
    ESTADO (se guarda en este navegador para poder seguir otro rato)
    ===================================================================== */
 let A = {}, AL = {}, path = [], cur = -1, moneda = '$', nombre = '', pendiente = false;
-const KEY = 'el-diagnostico:' + T;
+const KEY = 'el-diagnostico:' + T;                 // sin enlace personal (entrada gratuita) la clave es 'el-diagnostico:'
+const KEY_ULT = 'el-diagnostico:ultimo';           // enlace personal del último informe hecho en este navegador
+const ultimo = () => { try { const u = JSON.parse(localStorage.getItem(KEY_ULT) || 'null'); return u && u.t && u.k ? u : null; } catch (e) { return null; } };
+let gNombre = '', gEmail = '', gWa = '', altaHecha = false;
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify({A, AL, path, cur, moneda})); } catch (e) {} };
 const cargar = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 const borrar = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
@@ -256,7 +266,7 @@ function pantalla(html) { $app.innerHTML = html; window.scrollTo(0, 0); }
 function mensaje(titulo, texto) { pantalla('<h1>' + titulo + '</h1><p class="lead">' + texto + '</p>'); }
 function recuperar(titulo, intro) {
   pantalla('<h1>' + titulo + '</h1><p class="lead">' + intro + '</p>' +
-    '<div class="field"><input type="text" id="rec-email" inputmode="email" autocomplete="email" placeholder="El email con el que compraste"></div>' +
+    '<div class="field"><input type="text" id="rec-email" inputmode="email" autocomplete="email" placeholder="El email con el que hiciste el diagnóstico"></div>' +
     '<div class="err" id="qerr"></div><div class="acciones"><button class="btn" data-a="recuperar">Envíame mi enlace</button></div>');
 }
 async function pedirEnlace(b) {
@@ -265,7 +275,7 @@ async function pedirEnlace(b) {
   b.disabled = true;
   try { await llamar({ accion: 'recuperar', email: email }); }
   catch (e) { b.disabled = false; return error('No se ha podido enviar. Comprueba tu conexión y vuelve a probar.'); }
-  mensaje('Revisa tu email', 'Si ese email tiene una compra de El Diagnóstico, tu enlace te acaba de salir de camino. Llega en unos minutos: mira también en Promociones y en Spam. Si no aparece, escríbeme a daniel@danielgarciadecelis.com.');
+  mensaje('Revisa tu email', 'Si con ese email se hizo un diagnóstico, tu enlace te acaba de salir de camino. Llega en unos minutos: mira también en Promociones y en Spam. Si no aparece, escríbeme a daniel@danielgarciadecelis.com.');
 }
 
 function portada(hayBorrador) {
@@ -276,9 +286,11 @@ function portada(hayBorrador) {
     '<li>Son unos 10-15 minutos.</li>' +
     '<li>Ten a mano los números de tu último lanzamiento o de tu embudo: registros, visitas a la página de ventas, ventas, ingresos y lo que invertiste en anuncios.</li>' +
     '<li>Si una cifra no la sabes, la marcas. El informe te dice de dónde sacarla.</li>' +
-    '<li>Se guarda solo en este navegador: si lo dejas a medias, vuelve a abrir el enlace desde aquí y sigues donde estabas.</li></ul></div>' +
+    (T ? '' : '<li>Es gratis. Antes de enseñarte el informe te pido tu nombre y tu email: ahí te mando la copia.</li>') +
+    '<li>Se guarda solo en este navegador: si lo dejas a medias, vuelve a ' + (T ? 'abrir el enlace' : 'esta página') + ' desde aquí y sigues donde estabas.</li></ul></div>' +
     '<div class="qnav" style="justify-content:flex-start;gap:22px"><button class="btn" data-a="empezar">' + (hayBorrador ? 'Seguir donde lo dejé' : 'Empezar') + '</button>' +
-    (hayBorrador ? '<button class="btn-2" data-a="reiniciar">Empezar de cero</button>' : '') + '</div>');
+    (hayBorrador ? '<button class="btn-2" data-a="reiniciar">Empezar de cero</button>' : '') + '</div>' +
+    (!T && ultimo() ? '<p class="aviso" style="margin-top:26px">¿Ya lo hiciste en este navegador? <a class="enl" style="color:inherit" href="?t=' + encodeURIComponent(ultimo().t) + '&k=' + encodeURIComponent(ultimo().k) + '">Abre tu informe</a>. Si fue en otro, <a style="color:inherit" href="?recuperar">recupera tu enlace</a>.</p>' : ''));
 }
 
 function progreso(q) {
@@ -373,26 +385,111 @@ async function llamar(cuerpo) {
   return r.json();
 }
 function final() {
+  if (!T) return datos();                                        // entrada gratuita: nombre y email antes del informe
   pantalla('<div class="parte"><span>Listo</span></div><div class="qtext">Ya está. ¿Vemos tu diagnóstico?</div>' +
     '<p class="qsub">Al enviarlo se calcula tu informe con tus respuestas y te llega una copia por email. Después ya no se puede cambiar, así que si quieres repasar algo, este es el momento.</p>' +
     '<div class="err" id="qerr"></div><div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="enviar">Ver mi diagnóstico</button></div>');
   guardar();
 }
+/* Entrada gratuita (3-dic-2026): se piden nombre y email ANTES de enseñar el informe. */
+function datos() {
+  pantalla('<div class="parte"><span>Último paso</span></div><div class="qtext">Tu diagnóstico está listo. ¿A quién se lo entrego?</div>' +
+    '<p class="qsub">Al enviar se calcula tu informe con tus respuestas: lo ves entero aquí, en pantalla, y te llega una copia a tu email. Después ya no se puede cambiar, así que si quieres repasar algo, este es el momento.</p>' +
+    '<div class="numgrid">' +
+    '<div class="field"><label class="l" for="g-nombre">Nombre</label><input type="text" id="g-nombre" autocomplete="given-name" maxlength="80" placeholder="Tu nombre" value="' + esc(gNombre) + '"></div>' +
+    '<div class="field"><label class="l" for="g-email">Email</label><input type="text" id="g-email" inputmode="email" autocomplete="email" maxlength="200" placeholder="tu@email.com" value="' + esc(gEmail) + '"></div>' +
+    '<div class="field"><label class="l" for="g-wa">WhatsApp <span class="opc">· opcional, solo si quieres mi lectura personal de tu caso: te la mando por aquí</span></label><input type="text" id="g-wa" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+34 600 000 000" value="' + esc(gWa) + '"></div>' +
+    '</div><div class="err" id="qerr"></div>' +
+    '<div class="qnav"><button class="btn-2" data-a="atras">Atrás</button><button class="btn" data-a="gratis">Ver mi diagnóstico</button></div>' +
+    '<p class="legal">Tus datos se usan para entregarte este diagnóstico, para mi lectura de tu caso si la pides y para enviarte los emails de mi lista, con contenido y ofertas. Te das de baja cuando quieras. Nada de cesión a terceros. <a href="/privacidad/">Más info</a>.</p>');
+  guardar();
+}
+async function enviarGratis(boton) {
+  gNombre = (document.getElementById('g-nombre').value || '').replace(/\s+/g, ' ').trim();
+  gEmail = (document.getElementById('g-email').value || '').trim();
+  gWa = (document.getElementById('g-wa').value || '').trim();
+  if (!gNombre) return error('Escribe tu nombre.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(gEmail)) return error('Revisa el email, no parece válido.');
+  document.getElementById('qerr').style.display = 'none';
+  boton.disabled = true; boton.textContent = 'Calculando tu diagnóstico…';
+  if (!altaHecha) { altaHecha = true; altaLista(gNombre, gEmail); }   // una sola alta aunque reintente
+  try {
+    const r = await llamar({ accion: 'gratis', nombre: gNombre, email: gEmail, A, AL, moneda });
+    if (r.ok) {
+      avisar(r);
+      borrar(); try { localStorage.setItem(KEY_ULT, JSON.stringify({ t: r.t, k: r.k })); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + '?t=' + encodeURIComponent(r.t) + '&k=' + encodeURIComponent(r.k)); } catch (e) {}
+      nombre = gNombre;
+      return informe(r.html, r.copia !== false, r.resumen);
+    }
+    if (r.motivo === 'email') error('Revisa el email, no parece válido.');
+    else if (r.motivo === 'limite') error('Ya has pedido varios diagnósticos seguidos con este email. Tienes las copias en tu correo; si quieres hacer otro, prueba dentro de una hora.');
+    else error('No se ha podido calcular. Tus respuestas siguen guardadas: vuelve a intentarlo en un momento.');
+  } catch (e) { error('No se ha podido enviar (¿sin conexión?). Tus respuestas siguen guardadas: vuelve a intentarlo.'); }
+  boton.disabled = false; boton.textContent = 'Ver mi diagnóstico';
+}
+/* Alta en la lista: la misma de /diagnostico/ (3-dic-2026). Wildmail, formulario 9: lista Newsletter + etiqueta
+   de quien ha hecho el diagnóstico gratuito. Mismos campos de origen que el resto de puertas (js/origen.js):
+   utm_* (3-7), Primer origen (8) y Página de alta (9). */
+const ALTA_WILDMAIL = true;
+function altaLista(name, email){
+  if(!ALTA_WILDMAIL) return;
+  try{
+    const leer = k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+    let utm = {}; try{ utm = JSON.parse(leer('dgc_utm_ultimo')||'{}'); }catch(e){}
+    const ahora = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ const v=ahora.get(k); if(v) utm[k]=v.slice(0,200); });
+    if(!utm.utm_source) utm = {utm_source:'(directo)'};
+    const d = new URLSearchParams();
+    d.append('u','9'); d.append('f','9'); d.append('s',''); d.append('c','0'); d.append('m','0'); d.append('act','sub'); d.append('v','2');
+    d.append('fullname', name||''); d.append('email', email);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach((k,i)=>{ if(utm[k]) d.append('field['+(3+i)+']', utm[k]); });
+    d.append('field[8]', leer('dgc_origen_primero') || '(directo) · '+location.pathname+' · '+new Date().toISOString().slice(0,10));
+    d.append('field[9]', location.pathname);
+    fetch('https://danigdecelis.activehosted.com/proc.php', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:d.toString()}).catch(()=>{});
+    if(window.dgcTrack) window.dgcTrack('lead', {source:'diagnostico', regalo:'diagnostico-negocio'});
+  }catch(e){}
+}
+/* Aviso a Daniel, como hasta ahora: el script de leads guarda la fila y le reenvía el brief que monta la página. */
+function avisar(r) {
+  try {
+    const res = r.resumen || {}, linea = '====================================================';
+    const resp = q => q.id === 'apertura_n' ? AL.apertura : AL[q.id];
+    const detalle = path.map(i => Q[i]).filter(q => resp(q)).map(q => q.text + ' -> ' + resp(q)).join('\n');
+    const ref = QS.get('r') || '';
+    const enlace = location.origin + location.pathname + '?t=' + encodeURIComponent(r.t) + '&k=' + encodeURIComponent(r.k);
+    const body = 'NUEVO DIAGNOSTICO COMPLETADO  (' + (ref ? 'via enlace enviado (r=' + ref + ')' : 'acceso directo') + ')\n' + linea + '\n\n' +
+      'CONTACTO\n  Nombre:    ' + gNombre + '\n  Email:     ' + gEmail + '\n  WhatsApp:  ' + (gWa || '(no ha dejado)') + '\n\n' +
+      'RESULTADO\n  Nivel ' + res.nivel + '/5  (' + res.titulo + ')\n  Score ' + res.puntuacion + '/100\n  Dimensiones: ' + res.dimensiones + '\n  Fuga principal: ' + res.fuga + '\n\n' +
+      'SU INFORME COMPLETO (el mismo que ve en pantalla)\n  ' + enlace + '\n\n' +
+      'RESPUESTAS COMPLETAS\n' + linea + '\n' + detalle + '\n';
+    const payload = { name: gNombre, email: gEmail, wa: gWa, online: '', modeloOpen: '', ts: new Date().toISOString(),
+      nivel: res.nivel, nivelTitulo: res.titulo, score: res.puntuacion, arquetipo: res.fugaId || '', fugaTitulo: res.fuga,
+      dimensiones: res.dimensiones, detalle, respuestas: Object.keys(AL).map(k => k + ': ' + AL[k]).join(' | '), intentado: '', ref,
+      emailSubject: 'Lead diagnostico: ' + gNombre + ' | Nivel ' + res.nivel + '/5 | ' + res.fuga, emailBody: body };
+    fetch(AVISO_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) }).catch(() => {});
+  } catch (e) {}
+}
 async function enviar(boton) {
   boton.disabled = true; boton.textContent = 'Calculando tu diagnóstico…';
   try {
     const r = await llamar({ accion: 'enviar', t: T, k: K, A, AL, moneda });
-    if (r.ok) { borrar(); return informe(r.html, r.copia !== false); }
+    if (r.ok) { borrar(); return informe(r.html, r.copia !== false, r.resumen); }
     if (r.motivo === 'revocado') return revocado();
     error('No se ha podido enviar. Tus respuestas siguen guardadas: vuelve a intentarlo en un momento.');
   } catch (e) { error('No se ha podido enviar (¿sin conexión?). Tus respuestas siguen guardadas: vuelve a intentarlo.'); }
   boton.disabled = false; boton.textContent = 'Ver mi diagnóstico';
 }
-function informe(html, copia) {
+function informe(html, copia, res) {
+  /* La oferta de lectura personal, como en /diagnostico/: por WhatsApp, con su resultado ya escrito en el mensaje. */
+  const msg = 'Hola Daniel, soy ' + (nombre || '') + '. Acabo de hacer el diagnóstico' + (res && res.fuga ? ' (Nivel ' + res.nivel + '/5, ' + res.fuga + ')' : '') + '. Quiero tu lectura de mi caso.';
   pantalla(html + '<div class="acciones"><button class="btn" data-a="pdf">Guardar en PDF</button>' +
-    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe cuando quieras.</span></div>');
+    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe cuando quieras.</span></div>' +
+    '<div class="caja noprint" style="margin-top:34px"><b>Si quieres, te doy mi lectura personal.</b>' +
+    '<p style="margin:8px 0 0">Me mandas tu resultado por WhatsApp y te digo qué palanca tocaría primero en tu caso concreto. En menos de 24h.</p>' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg) + '">Pedir mi lectura por WhatsApp</a></div>');
 }
-const revocado = () => mensaje('Este enlace ya no está activo', 'La compra de este diagnóstico se ha reembolsado o cancelado, así que el enlace se ha desactivado. Si crees que es un error, responde al email en el que te llegó el enlace.');
+const revocado = () => mensaje('Este enlace ya no está activo', 'Este enlace se ha desactivado. Si crees que es un error, escríbeme a daniel@danielgarciadecelis.com.');
 
 /* =====================================================================
    EVENTOS
@@ -403,7 +500,11 @@ $app.addEventListener('click', ev => {
   if (a === 'empezar') { if (cur < 0) { path = [siguienteIdx(-1)]; cur = 0; } return pregunta(); }
   if (a === 'reiniciar') { borrar(); A = {}; AL = {}; path = []; cur = -1; return portada(false); }
   if (a === 'moneda') { moneda = b.dataset.v; return pregunta(); }
-  if (a === 'atras') { return document.querySelector('[data-a=enviar]') ? pregunta() : atras(); }   // desde la pantalla final vuelve a la última pregunta
+  if (a === 'atras') {                                                                             // desde la pantalla final vuelve a la última pregunta
+    const g = document.getElementById('g-nombre');
+    if (g) { gNombre = g.value.trim(); gEmail = document.getElementById('g-email').value.trim(); gWa = document.getElementById('g-wa').value.trim(); }
+    return document.querySelector('[data-a=enviar],[data-a=gratis]') ? pregunta() : atras();
+  }
   if (a === 'opt') {                     // un solo avance por pregunta aunque pulse dos veces seguidas
     if (pendiente) return; pendiente = true;
     const o = q.opts.find(x => x.v === b.dataset.v); A[q.id] = o.v; AL[q.id] = o.t; b.classList.add('sel');
@@ -417,11 +518,13 @@ $app.addEventListener('click', ev => {
   if (a === 'multiok') { const sel = A[q.id] || []; if (!sel.length) return error('Marca al menos una opción.'); AL[q.id] = q.opts.filter(o => sel.includes(o.v)).map(o => o.t).join(' · '); return avanzar(); }
   if (a === 'nums') return guardarNums();
   if (a === 'enviar') return enviar(b);
+  if (a === 'gratis') return enviarGratis(b);
   if (a === 'recuperar') return pedirEnlace(b);
   if (a === 'pdf') return window.print();
 });
 $app.addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.id === 'rec-email') { const b = document.querySelector('[data-a=recuperar]'); if (b && !b.disabled) pedirEnlace(b); }
+  if (ev.key === 'Enter' && /^g-(nombre|email|wa)$/.test(ev.target.id)) { const b = document.querySelector('[data-a=gratis]'); if (b && !b.disabled) enviarGratis(b); }
 });
 $app.addEventListener('change', ev => {
   const c = ev.target; if (c.dataset.a !== 'nose') return;
@@ -432,14 +535,19 @@ $app.addEventListener('change', ev => {
    ARRANQUE
    ===================================================================== */
 (async function () {
-  if (QS.has('recuperar')) return recuperar('Recupera tu enlace', 'Escribe el email con el que compraste El Diagnóstico y te reenvío tu enlace personal a ese mismo email.');
-  if (!T || !K) return recuperar('Este enlace no está completo', 'Abre el enlace tal cual te llegó por email, sin recortarlo. Si no lo encuentras, escribe aquí el email con el que compraste y te lo reenvío.');
+  if (QS.has('recuperar')) return recuperar('Recupera tu enlace', 'Escribe el email con el que hiciste el diagnóstico y te reenvío tu enlace personal a ese mismo email.');
+  if (!T && !K) {                                                // entrada gratuita: sin enlace personal, se empieza aquí mismo
+    const b0 = cargar();
+    if (b0 && b0.path && b0.path.length) { A = b0.A || {}; AL = b0.AL || {}; path = b0.path; cur = Math.min(b0.cur, path.length - 1); moneda = b0.moneda || '$'; return portada(true); }
+    return portada(false);
+  }
+  if (!T || !K) return recuperar('Este enlace no está completo', 'Abre el enlace tal cual te llegó por email, sin recortarlo. Si no lo encuentras, escribe aquí el email con el que hiciste el diagnóstico y te lo reenvío.');
   let r;
   try { r = await llamar({ accion: 'estado', t: T, k: K }); }
   catch (e) { return mensaje('No se ha podido cargar', 'Comprueba tu conexión y vuelve a abrir el enlace.'); }
   if (!r.ok) return r.motivo === 'revocado' ? revocado() : mensaje('Este enlace no es válido', 'Abre el enlace tal cual te llegó por email. Si el problema sigue, responde a ese email.');
   nombre = r.nombre || '';
-  if (r.hecho) return informe(r.html);
+  if (r.hecho) return informe(r.html, false, r.resumen);
   const b = cargar();
   if (b && b.path && b.path.length) { A = b.A || {}; AL = b.AL || {}; path = b.path; cur = Math.min(b.cur, path.length - 1); moneda = b.moneda || '$'; return portada(true); }
   portada(false);

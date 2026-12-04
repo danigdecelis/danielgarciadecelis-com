@@ -17,7 +17,10 @@
          El Diagnóstico de pago se retira). Sin modo de cliente se ve la herramienta pública, que sí mide:
          carga /js/analytics.js como el resto de landings de captación. Los modos auditoría y onboarding no cambian. */
       if (m !== 'onboarding' && m !== 'auditoria') {
-        var s = document.createElement('script'); s.src = '/js/analytics.js'; s.defer = true; document.head.appendChild(s);
+        /* 3-dic-2026 (noche): el regalo de la home pasa a ser el motor de El Diagnóstico, en /el-diagnostico/. Sin modo de cliente,
+           esta página manda allí antes de pintar nada, con los mismos parámetros (UTM incluidas). */
+        document.documentElement.style.visibility = 'hidden';
+        location.replace('/el-diagnostico/' + location.search);
         return;
       }
       document.documentElement.className += ' modo-cliente';
