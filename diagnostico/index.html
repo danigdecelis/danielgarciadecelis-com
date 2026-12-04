@@ -13,9 +13,13 @@
        Sin esos parámetros no hace nada, y la versión pública queda exactamente igual. */
     (function(){
       var m = new URLSearchParams(location.search).get('modo');
-      /* 29-sep-2026: la versión gratuita se retira (03_OFERTA, escalón 2, V1). Sin modo de cliente,
-         la página manda a la home antes de pintar nada. Los modos auditoría y onboarding no cambian. */
-      if (m !== 'onboarding' && m !== 'auditoria') { location.replace('/'); return; }
+      /* 3-dic-2026: la versión gratuita vuelve y es el regalo de la home (decisión de Daniel: tres puertas,
+         El Diagnóstico de pago se retira). Sin modo de cliente se ve la herramienta pública, que sí mide:
+         carga /js/analytics.js como el resto de landings de captación. Los modos auditoría y onboarding no cambian. */
+      if (m !== 'onboarding' && m !== 'auditoria') {
+        var s = document.createElement('script'); s.src = '/js/analytics.js'; s.defer = true; document.head.appendChild(s);
+        return;
+      }
       document.documentElement.className += ' modo-cliente';
       if (m === 'onboarding') document.title = 'Arranque · Daniel García de Celis';
     })();
@@ -1174,7 +1178,7 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button class="qback" style="margin-top:16px;display:block;" onclick="backToQuiz()">Atrás, quiero revisar una respuesta</button>
-      <p class="privacy">Tus datos se usan solo para entregarte este diagnóstico y, si la pides, mi lectura de tu caso. Nada de secuencias infinitas ni cesión a terceros. <a href="/privacidad/">Más info</a>.</p>
+      <p class="privacy">Tus datos se usan para entregarte este diagnóstico, para mi lectura de tu caso si la pides y para enviarte los emails de mi lista, con contenido y ofertas. Te das de baja cuando quieras. Nada de cesión a terceros. <a href="/privacidad/">Más info</a>.</p>
     </div>
   </div>
 
@@ -2284,7 +2288,33 @@
         if(AUDIT){ auditSend(payload); return; }
         fetch(SUBMIT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(payload)}).catch(()=>{});
       }
+      altaLista(name, email);
       showReport(result, name);
+    }
+
+    /* Alta en la lista (3-dic-2026): solo la versión pública. Wildmail, formulario 9: lista Newsletter + etiqueta
+       de quien ha hecho el diagnóstico gratuito. Mismos campos de origen que el resto de puertas (js/origen.js):
+       utm_* (3-7), Primer origen (8) y Página de alta (9). */
+    /* APAGADA hasta borrar en Wildmail las automatizaciones 17 y 29, que se disparan con el formulario 9 y mandarían
+       el informe de lista antiguo. Mientras tanto el lead no se pierde: llega a la hoja y al email de Daniel (SUBMIT_URL). */
+    const ALTA_WILDMAIL = false;
+    function altaLista(name, email){
+      if(!ALTA_WILDMAIL || AUDIT || ONB) return;
+      try{
+        const leer = k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+        let utm = {}; try{ utm = JSON.parse(leer('dgc_utm_ultimo')||'{}'); }catch(e){}
+        const ahora = new URLSearchParams(location.search);
+        ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ const v=ahora.get(k); if(v) utm[k]=v.slice(0,200); });
+        if(!utm.utm_source) utm = {utm_source:'(directo)'};
+        const d = new URLSearchParams();
+        d.append('u','9'); d.append('f','9'); d.append('s',''); d.append('c','0'); d.append('m','0'); d.append('act','sub'); d.append('v','2');
+        d.append('fullname', name||''); d.append('email', email);
+        ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach((k,i)=>{ if(utm[k]) d.append('field['+(3+i)+']', utm[k]); });
+        d.append('field[8]', leer('dgc_origen_primero') || '(directo) · '+location.pathname+' · '+new Date().toISOString().slice(0,10));
+        d.append('field[9]', location.pathname);
+        fetch('https://danigdecelis.activehosted.com/proc.php', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:d.toString()}).catch(()=>{});
+        if(window.dgcTrack) window.dgcTrack('lead', {source:'diagnostico', regalo:'diagnostico-negocio'});
+      }catch(e){}
     }
 
     function launchEmail(){
