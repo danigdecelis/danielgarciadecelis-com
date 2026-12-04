@@ -297,8 +297,10 @@ const COMPROMISO = '<details class="compromiso noprint"><summary><b>Por cierto: 
   '<li><b>Nadie más lo ve.</b> No tengo equipo ni colaboradores con acceso. Tus respuestas y tu informe se guardan en mi cuenta de Google, y para leer tu caso trabajo con un asistente de inteligencia artificial (Claude, de Anthropic), que opera bajo mi control y con estas mismas reglas. Tu nombre y tu email, y solo eso, están además en mi herramienta de email.</li></ol>' +
   '<h4>Lo que sí hago con tu email</h4>' +
   '<p>Mandarte tu informe y escribirte los emails de mi lista, como dice el aviso del formulario. Te das de baja cuando quieras.</p>' +
-  '<h4>Si quieres que lo borre</h4>' +
-  '<p>Me escribes a daniel@danielgarciadecelis.com y borro tus respuestas y tu informe. Te confirmo por escrito que está borrado.</p>' +
+  '<h4>A los 30 días se borra solo</h4>' +
+  '<p>A los 30 días de hacer el diagnóstico borro tus respuestas, tus cifras y tu informe: de mi hoja, de mi correo y del enlace con el que lo abres. Lo hace un proceso automático, no depende de que yo me acuerde.</p>' +
+  '<p>Solo conservo tu nombre, tu email, tu nivel y el titular de tu fuga principal, para saber con quién hablo si me escribes. La copia que te llega a tu email es tuya y sigue en tu bandeja.</p>' +
+  '<p>Si quieres que lo borre antes, me escribes a daniel@danielgarciadecelis.com y lo hago.</p>' +
   '<h4>Cuánto dura</h4>' +
   '<p>No caduca. Me obliga mientras la información no sea pública por decisión tuya.</p>' +
   '<h4>Lo único que queda fuera</h4>' +
@@ -561,7 +563,7 @@ function informe(html, copia, res) {
   /* La oferta de lectura personal, como en /diagnostico/: por WhatsApp, con su resultado ya escrito en el mensaje. */
   const msg = 'Hola Daniel, soy ' + (nombre || '') + '. Acabo de hacer el diagnóstico' + (res && res.fuga ? ' (Nivel ' + res.nivel + '/5, ' + res.fuga + ')' : '') + '. Quiero tu lectura de mi caso.';
   pantalla(html + '<div class="acciones"><button class="btn" data-a="pdf">Guardar en PDF</button>' +
-    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe cuando quieras.</span></div>' +
+    '<span class="aviso">' + (copia ? 'Te llega una copia a tu email. ' : '') + 'Guarda también el enlace: con él vuelves a abrir tu informe durante 30 días. Después se borra solo, como dice mi compromiso' + (copia ? ', y te queda la copia de tu email' : '') + '.</span></div>' +
     '<div class="caja noprint" style="margin-top:34px"><b>Si quieres, te doy mi lectura personal.</b>' +
     '<p style="margin:8px 0 0">Me mandas tu resultado por WhatsApp y te digo qué palanca tocaría primero en tu caso concreto. En menos de 24h.</p>' +
     '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg) + '">Pedir mi lectura por WhatsApp</a></div>');
@@ -625,6 +627,7 @@ $app.addEventListener('change', ev => {
   let r;
   try { r = await llamar({ accion: 'estado', t: T, k: K }); }
   catch (e) { return mensaje('No se ha podido cargar', 'Comprueba tu conexión y vuelve a abrir el enlace.'); }
+  if (!r.ok && r.motivo === 'borrado') return mensaje('Tu informe ya se borró', 'Han pasado más de 30 días desde que hiciste el diagnóstico y, como dice mi compromiso de confidencialidad, tus respuestas y tu informe se borraron solos. La copia que te mandé sigue en tu email. Si quieres uno con tus números de hoy, <a href="/el-diagnostico/" style="color:inherit">puedes hacerlo otra vez</a>.');
   if (!r.ok) return r.motivo === 'revocado' ? revocado() : mensaje('Este enlace no es válido', 'Abre el enlace tal cual te llegó por email. Si el problema sigue, responde a ese email.');
   nombre = r.nombre || '';
   if (r.hecho) return informe(r.html, false, r.resumen);
