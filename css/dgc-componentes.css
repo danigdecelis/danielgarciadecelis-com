@@ -85,3 +85,6 @@ div.dg-cliente__logo { display: grid; place-items: center; font-family: var(--fo
 .dg-foto--hueco { display: inline-grid; place-items: center; }
 .dg-foto--hueco::after { content: ""; position: absolute; z-index: 0; inset: 0; background: var(--bg-sunken); border: 1px dashed var(--line-strong); }
 .dg-foto--hueco span { position: relative; z-index: 1; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-subtle); text-align: center; padding: 8px; }
+
+/* 7-dic-2026: en titulares y frases grandes, cada frase empieza en su propia línea (punto y aparte), y el corte dentro de cada una queda equilibrado */
+.frase{display:block;text-wrap:balance}

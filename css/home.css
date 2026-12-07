@@ -249,3 +249,7 @@ a{color:var(--ink)}a:hover{color:var(--ink-accent)}
 
 /* 21-oct: cifras de «Quién soy» sin línea encima, como el resto de la página */
 .stats .dg-stat{border-top:0;padding-top:0}
+
+/* 7-dic-2026: titulares con el corte equilibrado (sin palabras sueltas en la última línea); con varias frases, cada una en su línea y sin el tope de ancho */
+.h-sec{text-wrap:balance}
+.h-sec:has(.frase){max-width:34ch}
