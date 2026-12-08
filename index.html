@@ -156,6 +156,20 @@ html{scroll-behavior:smooth}
 .serv-lista b{color:var(--ink);font-weight:700}
 .videos2.cuatro{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .ucom-res{margin:0;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.5;color:var(--ink-accent)}
+.hero-aut{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.5;color:var(--ink-muted);flex-basis:100%}
+.hero-caras{display:flex;flex:none}.hero-caras img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-9px;background:#fff}.hero-caras img:first-child{margin-left:0}
+.regalo-top{align-items:center}.regalo-txt{display:flex;flex-direction:column;gap:20px;align-items:flex-start}.regalo-txt .h-sec{margin:0;max-width:20ch}
+.regalo-valor{margin:0;font-size:19px;line-height:1.55;color:var(--ink);max-width:46ch}
+.regalo-lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.5;color:var(--ink-muted)}
+.regalo-lista li{padding-left:22px;position:relative;margin:0}.regalo-lista li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--accent)}
+.informe-mock{margin:0;background:#FAFAF7;color:#0A0A0A;padding:26px 26px 22px;border-top:6px solid var(--accent);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(1.2deg);max-width:440px;justify-self:center;width:100%;box-sizing:border-box}
+.informe-mock figcaption{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#6b6b66;margin-bottom:14px}
+.informe-mock p{margin:0}.im-nivel{font-family:var(--font-mono);font-size:13px;letter-spacing:.03em;color:#4A4A4A}.im-nivel b{color:#0A0A0A}
+.im-tit{font-family:var(--font-display);font-weight:800;font-stretch:86%;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px!important}
+.informe-mock svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.im-fuga{border-top:1px solid #d8d8d4;padding-top:12px;margin-top:12px;font-size:15px;line-height:1.45;color:#2b2b28}
+.im-fuga span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#6b6b66;margin-bottom:4px}.im-fuga b{font-family:var(--font-display);font-weight:800;font-stretch:88%;font-size:19px}
+@media (max-width:820px){.informe-mock{transform:none}.hero-aut{align-items:flex-start}}
 .abogado-solo{margin-top:0}
 .abogado-mas{margin-top:18px;align-self:flex-start}
 @media (max-width:1100px){.videos2.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -190,8 +204,9 @@ html{scroll-behavior:smooth}
               <p class="hs-sub">Lo vas a leer y vas a pensar: «Esto lo escribí yo». Y luego vas a ver lo que cambia: plazas que se llenan, una lista que compra también cuando no lanzas y una publicidad que se paga sola.</p>
             </div>
             <div class="hero-ctas">
-              <a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/">diagnostica tu negocio gratis <span class="dg-arrow">→</span></a>
-              <span class="hero-nota">lo ves al instante, en pantalla</span>
+              <a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/">quiero descubrir el nivel real de mi negocio <span class="dg-arrow">→</span></a>
+              <span class="hero-nota">gratis · 10-15 minutos · lo ves al instante, en pantalla</span>
+              <div class="hero-aut"><span class="hero-caras"><img src="/logos/josemunoz.jpg" alt=""><img src="/logos/vanessamarrero.jpg" alt=""><img src="/logos/zekenovarino.jpg" alt=""><img src="/logos/hackaviss.jpg" alt=""><img src="/marti-gamarra.jpg" alt=""></span><span>+50 lanzamientos de 5, 6 y 7 cifras · +5M€ facturados desde 2020</span></div>
               <a class="dg-btn dg-btn--texto" href="/direccion/solicitud/">o cuéntame tu negocio <span class="dg-arrow">→</span></a>
             </div>
           </div>
@@ -211,7 +226,7 @@ html{scroll-behavior:smooth}
       <div class="cnt">
       <div class="cifras">
         <div class="cifra"><span class="cifra-num">+5M€</span><span class="cifra-txt">facturados en los lanzamientos en los que he participado desde 2020</span></div>
-        <div class="cifra"><span class="cifra-num">+50</span><span class="cifra-txt">lanzamientos y embudos desde 2020</span></div>
+        <div class="cifra"><span class="cifra-num">+50</span><span class="cifra-txt">lanzamientos de 5, 6 y 7 cifras desde 2020</span></div>
         <div class="cifra"><span class="cifra-num">+100.000</span><span class="cifra-txt">he manejado listas de más de 100.000 personas</span></div>
       </div>
       <div class="clientes-fila">
@@ -231,8 +246,44 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- El regalo, vendido (8-dic-2026, clase 8 de María + Optiniser): qué se lleva, cuánto tarda y un informe de ejemplo -->
+  <section class="sec" id="regalo">
+    <div class="wrap">
+      <div class="row">
+        <div class="rail"></div>
+        <div class="cnt">
+          <div class="regalo regalo-top">
+            <div class="regalo-txt">
+              <span class="abogado-eti">el diagnóstico · gratis</span>
+              <h2 class="h-sec">Descubre el nivel real de tu negocio y por dónde se le escapa el dinero.</h2>
+              <p class="regalo-valor">Esto lo construí para ser de pago. Estuvo a la venta por 147&nbsp;$. Ahora es gratis.</p>
+              <ul class="regalo-lista">
+                <li>Tu nivel, de 1 a 5, y la nota de las cinco áreas de tu negocio.</li>
+                <li>Tu fuga principal y las siguientes, en orden de ataque.</li>
+                <li>Tu primera victoria, para esta misma semana.</li>
+                <li>Lo que todavía no tienes que tocar.</li>
+              </ul>
+              <div class="hero-ctas">
+                <a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/">quiero descubrir el nivel real de mi negocio <span class="dg-arrow">→</span></a>
+                <span class="hero-nota">10-15 minutos · cuanto mejores datos le das, mejor informe te devuelve</span>
+              </div>
+            </div>
+            <figure class="informe-mock" aria-label="Informe de ejemplo">
+              <figcaption>el diagnóstico · informe de ejemplo</figcaption>
+              <p class="im-nivel"><b>Nivel 3 de 5</b> · 57/100</p>
+              <p class="im-tit">Sistema parcial: hay piezas, falta engranaje</p>
+              <svg viewBox="-70 0 460 300" role="img" aria-label="Radar de las cinco áreas del negocio"><polygon points="160,122.5 186.15,141.5 176.16,172.25 143.84,172.25 133.85,141.5" fill="none" stroke="#d8d8d4"/><polygon points="160,95 212.31,133 192.33,194.5 127.67,194.5 107.69,133" fill="none" stroke="#d8d8d4"/><polygon points="160,67.5 238.46,124.51 208.49,216.74 111.51,216.74 81.54,124.51" fill="none" stroke="#d8d8d4"/><polygon points="160,40 264.62,116.01 224.66,238.99 95.34,238.99 55.38,116.01" fill="none" stroke="#d8d8d4"/><line x1="160" y1="150" x2="160" y2="40" stroke="#d8d8d4"/><line x1="160" y1="150" x2="264.62" y2="116.01" stroke="#d8d8d4"/><line x1="160" y1="150" x2="224.66" y2="238.99" stroke="#d8d8d4"/><line x1="160" y1="150" x2="95.34" y2="238.99" stroke="#d8d8d4"/><line x1="160" y1="150" x2="55.38" y2="116.01" stroke="#d8d8d4"/><polygon points="160,65.3 212.31,133 208.49,216.74 137.37,181.15 109.78,133.68" fill="rgba(255,226,77,0.55)" stroke="#0A0A0A" stroke-width="2"/><text x="160" y="22" text-anchor="middle" font-size="13" font-family="IBM Plex Mono, monospace" fill="#4A4A4A">Captación</text><text x="285.5" y="113.2" text-anchor="start" font-size="13" font-family="IBM Plex Mono, monospace" fill="#4A4A4A">Lista</text><text x="237.6" y="260.8" text-anchor="start" font-size="13" font-family="IBM Plex Mono, monospace" fill="#4A4A4A">Conversión</text><text x="82.4" y="260.8" text-anchor="end" font-size="13" font-family="IBM Plex Mono, monospace" fill="#4A4A4A">Recurrencia</text><text x="34.5" y="113.2" text-anchor="end" font-size="13" font-family="IBM Plex Mono, monospace" fill="#4A4A4A">Medición</text></svg>
+              <div class="im-fuga"><span>fuga principal</span><b>Tu lista está dormida</b></div>
+              <div class="im-fuga im-vic"><span>tu primera victoria, esta semana</span>Escribe y manda un email que enseñe algo concreto, con un enlace a tu oferta al final.</div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Identificación (30-nov-2026, clase 6 de María; titular y frase clave del 7-dic-2026, clase 7): sin botón -->
-  <section class="sec">
+  <section class="sec" style="background: var(--bg-raised);">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -253,7 +304,7 @@ html{scroll-behavior:smooth}
 
 
 
-  <section class="sec" style="background: var(--bg-raised);">
+  <section class="sec">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -281,7 +332,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- Testimonios en vídeo (7-dic-2026): justo después del método, para repartir la prueba social -->
-  <section class="sec">
+  <section class="sec" style="background: var(--bg-raised);">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -319,7 +370,7 @@ html{scroll-behavior:smooth}
 
   <!-- ============ SERVICIOS · infoproductores ============ -->
   <!-- 7-dic-2026 (clase 7): una línea por servicio; cada una enlazará a su página cuando exista -->
-  <section id="servicios" class="sec" style="background: var(--bg-raised);">
+  <section id="servicios" class="sec">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -332,14 +383,14 @@ html{scroll-behavior:smooth}
             <li><span class="k">anuncios</span><div><b>Anuncios.</b> Guiones y copys para vídeo y estáticos, con los ángulos validados antes de escribir.</div></li>
             <li><span class="k">email marketing</span><div><b>Email marketing.</b> Lo que le cuentas a tu lista todo el año, para que compre también cuando no lanzas.</div></li>
           </ul>
-          <div class="cta-fila hero-ctas"><a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/">diagnostica tu negocio gratis <span class="dg-arrow">→</span></a><a class="dg-btn dg-btn--texto" href="/direccion/solicitud/">o cuéntame tu negocio <span class="dg-arrow">→</span></a></div>
+          <div class="cta-fila hero-ctas"><a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/">quiero descubrir el nivel real de mi negocio <span class="dg-arrow">→</span></a><a class="dg-btn dg-btn--texto" href="/direccion/solicitud/">o cuéntame tu negocio <span class="dg-arrow">→</span></a></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Testimonios escritos (7-dic-2026, clase 7): el resultado delante de cada uno, dos hileras de tres -->
-  <section class="sec">
+  <section class="sec" style="background: var(--bg-raised);">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -358,7 +409,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section class="sec" style="background: var(--bg-raised);">
+  <section class="sec">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -387,7 +438,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- CTA final (7-dic-2026): la caja del diagnóstico cierra la página -->
-  <section id="lista" class="sec">
+  <section id="lista" class="sec" style="background: var(--bg-raised);">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -400,7 +451,7 @@ html{scroll-behavior:smooth}
             </div>
             <div class="regalo-caja">
               <div style="display: flex; flex-direction: column; gap: 14px;">
-                <a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/" style="width: 100%; box-sizing: border-box; justify-content: center;">diagnostica tu negocio gratis <span class="dg-arrow">→</span></a>
+                <a class="dg-btn dg-btn--primario dg-btn--grande" href="/el-diagnostico/" style="width: 100%; box-sizing: border-box; justify-content: center;">quiero descubrir el nivel real de mi negocio <span class="dg-arrow">→</span></a>
                 <div class="dg-form__nota legal-nota">gratis. lo ves al instante, en pantalla.</div>
               </div>
             </div>
