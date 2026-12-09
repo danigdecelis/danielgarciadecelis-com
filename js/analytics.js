@@ -3,7 +3,7 @@
    - GA4 y el píxel solo se cargan si la persona acepta en el aviso; aceptar y rechazar van al mismo nivel.
    - La decisión se puede cambiar con el enlace «configurar cookies» que se añade al pie de cada página.
    - Eventos: PageView, ViewContent (El Desglose y El Diagnóstico suelto), Lead (altas), ClicComprar (botón propio de compra; el
-     InitiateCheckout y el Purchase los manda Hotmart desde su checkout), muestra_abierta.
+     InitiateCheckout y el Purchase los manda Hotmart desde su checkout), muestra_abierta, clic_empezar_curso (botón al curso en /gracias/).
    - Los enlaces a pay.hotmart.com salen con las UTM de la visita y con sck/src para que Hotmart atribuya la venta,
      y con el fbclid del anuncio (salvo rechazo de cookies) para que Meta atribuya la compra al anuncio. */
 (function () {
