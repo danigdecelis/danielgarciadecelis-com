@@ -14,7 +14,12 @@
 <link rel="stylesheet" href="/upsell-diagnostico/upsell.css">
 <script src="/js/analytics.js" defer></script>
 <style>
-/* Preguntas de perfil tras la compra: van al formulario de Wildmail «Post-compra · perfil del comprador (/gracias/)», campos 12, 13 y 14 y etiqueta perfil-postcompra. No mide nada. */
+/* Preguntas de perfil tras la compra: van al formulario de Wildmail «Post-compra · perfil del comprador (/gracias/)», campos 12, 13 y 14 y etiqueta perfil-postcompra. El formulario no mide; el botón del curso sí (clic_empezar_curso, por dgcTrack). */
+.paso{margin-top:48px;border:1px solid var(--line-strong);background:var(--bg-raised);padding:30px 26px 26px}
+.paso .ups-h2{font-size:clamp(26px,3.8vw,36px);line-height:1.04}
+.paso .ups-btn{margin-top:26px}
+.despues{margin-top:56px}
+@media (max-width:560px){.paso{padding:24px 18px 20px}}
 .perfil{border-top:1px solid var(--line);margin-top:56px;padding-top:48px}
 .perfil-h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;font-stretch:88%;line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;text-wrap:pretty}
 .perfil-sub{font-size:17px;line-height:1.5;color:var(--ink-muted);margin:0 0 32px}
@@ -39,16 +44,31 @@
 </style>
 </head>
 <body>
-<!-- Página de agradecimiento de El Desglose. El embudo de Hotmart con el upsell de El Diagnóstico se desactivó el 3-dic-2026. -->
+<!-- Página de agradecimiento de El Desglose. Desde el 8-dic-2026 no lleva ninguna oferta: confirma la compra y empuja a empezar el curso (decisión de Daniel, sesión de estrategia del 8-dic). El embudo de Hotmart con el upsell de El Diagnóstico se desactivó el 3-dic-2026. -->
 <div class="wrap" style="max-width: 760px; padding-top: 36px;">
   <img src="/assets/logo/dgdc-horizontal-claro.svg" alt="Daniel García de Celis" width="200" height="30" style="height: 30px; width: auto; display: block;">
 </div>
 <div class="wrap" style="max-width: 760px; padding-top: 72px;">
   <p class="ups-eti">compra hecha</p>
-  <h1 class="ups-h1"><span class="frase">Ya está.</span> <span class="frase"><span class="mark">Mira tu email.</span></span></h1>
-  <p class="ups-p">Hotmart te acaba de enviar un email con el acceso a lo que has comprado.</p>
+  <h1 class="ups-h1"><span class="frase">Ya tienes El Desglose.</span> <span class="frase"><span class="mark">Ahora toca abrirlo.</span></span></h1>
+  <p class="ups-p">Hotmart te acaba de enviar un email con el acceso, a la dirección con la que has pagado.</p>
   <p class="ups-p muted">Si no lo ves en unos minutos, mira en promociones o en spam. Y si pagaste en efectivo o por transferencia, el acceso te llega en cuanto se apruebe el pago.</p>
   <p class="ups-p muted">Si tienes un problema para entrar, el soporte de Hotmart lo resuelve.</p>
+
+  <section class="paso" aria-labelledby="paso-h2">
+    <p class="ups-eti">tu primer paso</p>
+    <h2 class="ups-h2" id="paso-h2"><span class="frase">El primer módulo se llama «Empieza aquí».</span> <span class="frase">Pues eso.</span></h2>
+    <p class="ups-p">Dentro tienes el vídeo de bienvenida, donde te cuento qué has comprado y cómo se usa, y todo el material del curso listo para descargar.</p>
+    <p class="ups-p">Es lo primero que te sale al entrar. Míralo antes de tocar nada más, porque el resto se aprovecha mucho mejor con eso visto.</p>
+    <a class="ups-btn" id="btn-curso" href="https://hotmart.com/es/club/daniel-garcia-de-celis/products/8623689" target="_blank" rel="noopener">Entrar al curso</a>
+    <p class="ups-nota">Entras con tu cuenta de Hotmart, la del email con el que has comprado.</p>
+  </section>
+
+  <section class="despues" aria-labelledby="despues-h2">
+    <h2 class="perfil-h2" id="despues-h2">Y estos días te voy a escribir.</h2>
+    <p class="ups-p">Tengo varias cosas que contarte para que le saques todo el jugo al curso, y prefiero mandártelas en varios emails antes que enterrarte en uno larguísimo.</p>
+    <p class="ups-p muted">El primero sale en cuanto se aprueba el pago. Llegan al mismo email de la compra.</p>
+  </section>
 
   <section class="perfil" id="perfil" aria-labelledby="perfil-h2">
     <h2 class="perfil-h2" id="perfil-h2">Tres preguntas rápidas, opcionales, para que lo que te mande después te sirva.</h2>
@@ -85,7 +105,7 @@
       <span class="aviso" id="perfil-aviso-vacio">contesta al menos una pregunta.</span>
       <button class="ups-btn" type="submit">Enviar mis respuestas</button>
     </form>
-    <p class="perfil-hecho" role="status">Hecho, gracias. Ya puedes ir a tu email a por tu acceso.</p>
+    <p class="perfil-hecho" role="status">Hecho, gracias. Ahora sí, al curso.</p>
   </section>
 </div>
 
@@ -93,6 +113,7 @@
 <script>
 /* Preguntas de perfil → Wildmail (ActiveCampaign). El formulario solo pone la etiqueta perfil-postcompra:
    no suscribe a ninguna lista ni dispara automatizaciones. Campos: 12 facturación, 13 tamaño de lista, 14 quién escribe. */
+document.getElementById('btn-curso').addEventListener('click', function () { if (window.dgcTrack) window.dgcTrack('clic_empezar_curso'); });
 (function () {
   var FORM_ID = '10';
   var CAMPO = { facturacion: 12, lista: 13, escribe: 14 };
