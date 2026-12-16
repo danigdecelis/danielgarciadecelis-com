@@ -35,11 +35,14 @@ img{max-width:100%}
 .top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .top img{height:26px;display:block}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;padding:72px 0 80px}
-.hero h1{margin:14px 0 26px;font-family:var(--font-display);font-weight:900;font-stretch:78%;font-size:clamp(46px,6.4vw,92px);line-height:.9;letter-spacing:-.04em}
+.hero h1{margin:14px 0 22px;font-family:var(--font-display);font-weight:900;font-stretch:78%;font-size:clamp(38px,4.6vw,64px);line-height:.95;letter-spacing:-.035em}
 .hero h1 span{display:block;color:var(--accent)}
-.hero p{margin:0 0 26px;font-size:20px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
-.saltar{font-family:var(--font-mono);font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:4px}
-.saltar:hover{border-bottom-color:var(--accent)}
+.hero p{margin:0 0 30px;font-size:18px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.cta-xl{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-weight:800;font-stretch:90%;font-size:clamp(19px,1.9vw,24px);line-height:1.15;letter-spacing:-.01em;padding:22px 34px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cta-xl:hover{transform:translateY(-2px);box-shadow:0 10px 0 0 rgba(0,0,0,.35)}
+.cta-xl span{font-size:1.2em}
+.cta-nota{display:block;margin-top:12px;font-family:var(--font-mono);font-size:13px;color:var(--ink-subtle)}
+@media (max-width:760px){.cta-xl{width:100%;padding:20px 18px}}
 .hero .dg-foto{width:100%;max-width:380px;aspect-ratio:4/5;justify-self:end}
 .cifras{background:var(--bg-raised);padding:44px 0 40px;text-align:center}
 .cifras-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
@@ -61,7 +64,8 @@ img{max-width:100%}
       <span class="mono">clientes, resultados y lo que dicen de mí</span>
       <h1>Cada negocio cuenta su película. <span>Aquí la cuentan ellos.</span></h1>
       <p>Infoproductores y agencias de lanzamientos, con sus nombres, sus caras y sus mensajes. Unos en vídeo, otros por WhatsApp y alguno que se vino arriba en Slack. Yo solo he puesto el orden.</p>
-      <a class="saltar" href="#diagnostico">¿Vas con prisa? Salta al diagnóstico ↓</a>
+      <a class="cta-xl" href="/el-diagnostico/" data-cta="arriba">Descubre qué pide tu negocio hoy <span>→</span></a>
+      <span class="cta-nota">diez minutos · gratis · un informe hecho para tu negocio</span>
     </div>
     <div class="dg-foto"><img src="/apuesta/pulgar-v3.jpg" alt="Daniel García de Celis con el pulgar arriba" style="filter:none"></div>
   </div>
@@ -121,6 +125,7 @@ img{max-width:100%}
 .caso{padding:24px 0 110px}
 .caso-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
 .ficha{margin:0 0 26px;font-family:var(--font-mono);font-size:13px;line-height:1.6;color:var(--ink-subtle)}
+.ficha-foto{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:2px solid var(--accent)}
 .ficha b{display:block;font-family:var(--font-display);font-size:30px;font-weight:800;font-stretch:86%;letter-spacing:-.02em;color:var(--ink);line-height:1.1;margin-bottom:6px}
 .pasos{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .pasos li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -142,6 +147,10 @@ img{max-width:100%}
 .cap figcaption{padding:8px 4px 2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:#6b6b66}
 .cita-g{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .cita-g p{margin:0;font-size:19px;line-height:1.6}
+.frags{margin:56px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.frags blockquote{margin:0;background:var(--bg-raised);border-left:4px solid var(--accent);padding:22px;font-size:17px;font-weight:600;line-height:1.45}
+.frags .vid-n{grid-column:1/-1}
+@media (max-width:860px){.frags{grid-template-columns:minmax(0,1fr)}}
 .remate{margin:56px 0 0;text-align:center;font-family:var(--font-display);font-weight:800;font-stretch:86%;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em}
 .remate span{display:block;color:var(--accent)}
 @media (max-width:860px){.caso-g,.cita-g{grid-template-columns:minmax(0,1fr);gap:32px}.pasos li{grid-template-columns:minmax(0,1fr);gap:4px}.tira{grid-template-columns:minmax(0,1fr)}.caso{padding-bottom:80px}.cap,.cap:nth-of-type(2n){transform:none}}
@@ -157,9 +166,9 @@ img{max-width:100%}
 <section class="caso">
   <div class="w">
     <div class="caso-g rev" style="margin-top:80px">
-      <a class="vid" href="https://www.youtube.com/watch?v=Q8IGzGJKQDs" target="_blank" rel="noopener"><div class="th"><img src="/yt-josemunoz.jpg" alt="Testimonio de José Muñoz" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Dani ha sido fundamental, él ha llevado toda la parte de copy.»</p><span class="vid-n">josé muñoz · en vídeo</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=Q8IGzGJKQDs" target="_blank" rel="noopener"><div class="th"><img src="/yt-josemunoz.jpg" alt="Testimonio de José Muñoz" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Busqué mucho a los mejores profesionales, me entrevisté con muchísimos.»</p><span class="vid-n">josé muñoz · en vídeo</span></a>
       <div>
-        <p class="ficha"><b>José Muñoz</b>Programa IN · enseña a invertir en inmuebles · comunidad de +4.000 inversores y +1.000 casos de éxito</p>
+        <p class="ficha"><img class="ficha-foto" src="/logos/josemunoz.jpg" alt=""><b>José Muñoz</b>Programa IN · enseña a invertir en inmuebles · comunidad de +4.000 inversores y +1.000 casos de éxito</p>
         <ul class="pasos">
           <li><span class="k">su película</span><span>Buscó a los mejores. Se entrevistó con muchísimos profesionales y ninguna agencia le daba lo que necesitaba.</span></li>
           <li><span class="k">lo que hizo</span><span>Montar su propio equipo desde cero. Éramos tres, y yo escribía el copy.</span></li>
@@ -171,6 +180,12 @@ img{max-width:100%}
       <div><b>Casi 75.000€</b><span>en el primer lanzamiento</span></div>
       <div><b>+2M€</b><span>en menos de dos años</span></div>
       <div><b>1.200.000€</b><span>en el último lanzamiento de esa etapa</span></div>
+    </div>
+    <div class="frags rev">
+      <blockquote>«Dani ha sido fundamental, él ha llevado toda la parte de copy.»</blockquote>
+      <blockquote>«Aportar más que la parte de copy: una parte más analítica, más de visión global.»</blockquote>
+      <blockquote>«Ha sido capaz de adaptar el mensaje al tono y ha conseguido que realmente sea yo quien traslade esto.»</blockquote>
+      <span class="vid-n">josé muñoz · fragmentos de su vídeo</span>
     </div>
     <div class="cita-g rev">
       <div><p>Los números ya te los conté en el email.</p><p style="margin-top:14px">Esto no: lo que me escribió él cuando leyó los emails que le había escrito.</p></div>
@@ -190,11 +205,12 @@ img{max-width:100%}
     <div class="caso-g rev">
       <a class="vid" href="https://www.youtube.com/watch?v=gOsJxN-l9Ac" target="_blank" rel="noopener"><div class="th"><img src="/yt-pepe.jpg" alt="Testimonio de José Javier Pastor, Hackaviss" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Todo ha salido perfecto, más de 100 plazas vendidas.»</p><span class="vid-n">josé javier pastor · grabado al día siguiente del cierre</span></a>
       <div>
-        <p class="ficha"><b>Hackaviss</b>José Javier Pastor · Máster en Ciberseguridad</p>
+        <p class="ficha"><img class="ficha-foto" src="/logos/hackaviss.jpg" alt=""><b>Hackaviss</b>José Javier Pastor · Máster en Ciberseguridad</p>
         <ul class="pasos">
           <li><span class="k">su película</span><span>Ninguna. No tenía copy, así que preguntó, y María Márquez le dio mi nombre.</span></li>
           <li><span class="k">lo que hicimos</span><span>Un lanzamiento con webinar. Escribí todos los textos, del primer email de captación al último del cierre del carrito.</span></li>
           <li><span class="k">el resultado</span><span>Más de 100 plazas a 3.000€, todas a precio completo. Más de 300.000€ en un solo lanzamiento.</span></li>
+          <li><span class="k">lo que dice él</span><span>«Dani ha sido uno de los pilares fundamentales que hemos tenido. Todos los textos, todo ha sido perfecto.»</span></li>
         </ul>
       </div>
     </div>
@@ -214,6 +230,7 @@ img{max-width:100%}
 .agujero{background:var(--bg-raised);padding:90px 0 100px}
 .agujero .tx{max-width:60ch;display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6}
 .agujero .tx p{margin:0}
+.agujero .tx p.f{font-weight:700;font-size:1.15em}
 .agujero .grande{font-family:var(--font-display);font-weight:900;font-stretch:80%;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.035em;color:var(--accent);margin:12px 0!important}
 .agujero .nota{font-family:var(--font-mono);font-size:13px;color:var(--ink-subtle)}
 @media (max-width:760px){.agujero .tx{font-size:17px}}
@@ -227,10 +244,13 @@ img{max-width:100%}
   <div class="w rev">
     <div class="tx">
       <p>Revisando con mi sistema de IA la cuenta de email de un cliente, apareció algo que nadie había visto.</p>
-      <p>Registros que llevaban meses en el limbo por una automatización mal conectada.</p>
-      <p>Gente que se había apuntado, que había costado dinero en anuncios y que se había quedado sin recibir lo que le tocaba.</p>
+      <p class="f">Un fallo en un formulario.</p>
+      <p>La gente se registraba, pero no entraba en la automatización. Y si no entras en la automatización, no te llega nada: ni la bienvenida ni ninguno de los emails que vienen después.</p>
+      <p>No fue cosa de una semana. Estuvo así durante meses.</p>
+      <p class="grande">+20.000</p>
+      <p>personas que se apuntaron y se quedaron en el limbo. Cada una de ellas había costado dinero en anuncios.</p>
       <p class="grande">+100.000€</p>
-      <p>Eso había detrás, en inversión publicitaria.</p>
+      <p>de inversión publicitaria detrás de esos registros.</p>
       <p>Y no era un equipo de novatos, al contrario. Simplemente nadie tenía tiempo de mirar ahí.</p>
       <p>En la misma revisión salió otra: los temas que más le gustaban a su comunidad eran justo los que menos se tocaban.</p>
       <p class="nota">Este va sin nombre, por respeto a quien me dejó mirar.</p>
@@ -254,6 +274,7 @@ img{max-width:100%}
 .mosaico .cap{transform:none;max-width:none}
 .mosaico .vid{background:var(--bg-raised);padding:0 0 18px}
 .mosaico .vid .vid-q,.mosaico .vid .vid-n{padding:0 18px}
+.voz-mas{margin:110px 0 36px;font-family:var(--font-display);font-weight:900;font-stretch:80%;font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-.03em}
 .res{background:var(--accent);color:var(--on-accent);padding:24px}
 .res b{display:block;font-family:var(--font-display);font-weight:900;font-stretch:80%;font-size:44px;line-height:.95;letter-spacing:-.03em}
 .res span{display:block;margin-top:8px;font-size:15px;line-height:1.45}
@@ -270,16 +291,66 @@ img{max-width:100%}
       <p>Es la película que más veces me han contado: «ya probé con otros y aquello no sonaba a mí».</p>
       <p>Y casi siempre, el que escribía sabía escribir.</p>
       <p>Lo que no había hecho era sentarse a escuchar cómo habla el dueño.</p>
-      <p style="font-weight:700">Esto es lo que pasa cuando sí se hace:</p>
     </div>
+
+    <div class="caso-g rev">
+      <a class="vid" href="https://www.youtube.com/watch?v=3PVCFX-8qu0" target="_blank" rel="noopener"><div class="th"><img src="/yt-zeke.jpg" alt="Testimonio de Zeke Novarino" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Con Dani eso no existió.»</p><span class="vid-n">zeke novarino · en vídeo</span></a>
+      <div>
+        <p class="ficha"><img class="ficha-foto" src="/logos/zekenovarino.jpg" alt=""><b>Zeke Novarino</b>Marca personal · speaker internacional</p>
+        <ul class="pasos">
+          <li><span class="k">su película</span><span>Venía de experiencias en las que lo que se escribía en su nombre no le representaba.</span></li>
+          <li><span class="k">lo que hicimos</span><span>La página de venta de su programa, con dos modalidades que había que diferenciar bien.</span></li>
+          <li><span class="k">lo que dice él</span><span>«Tuve muy buenos resultados además con esta landing.»</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="frags rev">
+      <blockquote>«Cómo expresar la transformación, que fue lo más difícil: esas primeras palabras que tenemos que elegir arriba. Funcionaron súper, conectaron un montón.»</blockquote>
+      <blockquote>«Hablamos el mismo idioma, pero tenemos modismos muy distintos. Siempre buscamos la forma de ir adaptando y que no se pierda lo esencial.»</blockquote>
+      <blockquote>«Más persuasivo, sin sonar a un vende humo o a alguien que promete demasiado.»</blockquote>
+      <span class="vid-n">zeke novarino · fragmentos de su vídeo</span>
+    </div>
+
+    <div class="caso-g rev" style="margin-top:110px">
+      <a class="vid" href="https://www.youtube.com/watch?v=wuKKOqv-3EY" target="_blank" rel="noopener"><div class="th"><img src="/yt-vanessa.jpg" alt="Testimonio de Vanessa Marrero" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Aluciné cómo en tan solo dos reuniones fue capaz de captar mi esencia, mi forma de comunicarme.»</p><span class="vid-n">vanessa marrero · en vídeo</span></a>
+      <div>
+        <p class="ficha"><img class="ficha-foto" src="/logos/vanessamarrero.jpg" alt=""><b>Vanessa Marrero</b>Mentora en finanzas estratégicas y mentalidad expansiva</p>
+        <ul class="pasos">
+          <li><span class="k">lo que hicimos</span><span>El copy de toda la estrategia de su lanzamiento.</span></li>
+          <li><span class="k">el resultado</span><span>24 ventas de su programa de 1.636€ en el lanzamiento de enero de 2026. La publicidad en frío devolvió tres veces lo invertido.</span></li>
+          <li><span class="k">lo que dice ella</span><span>«Hayamos superado las ventas previstas en mi programa High Ticket.»</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cita-g rev">
+      <figure class="cap"><img src="/assets/wol/vane-pelos-de-punta.webp" alt="Mensaje de Vanessa Marrero: WOW Dani, pelos de punta al leer esto, qué bien has captado mi voz y mi historia" width="375" height="145" loading="lazy"><figcaption>vanessa marrero · al leer su copy</figcaption></figure>
+      <figure class="cap"><img src="/assets/wol/vane-wow-copys.webp" alt="Mensaje de Vanessa Marrero: muchas gracias por esos copys, alucinante cómo has captado mi proyecto y mi esencia" width="805" height="88" loading="lazy"><figcaption>vanessa marrero · por slack</figcaption></figure>
+    </div>
+
+    <h3 class="voz-mas rev">Y no son los únicos que lo dicen.</h3>
     <div class="mosaico">
-      <a class="vid rev" href="https://www.youtube.com/watch?v=wuKKOqv-3EY" target="_blank" rel="noopener"><div class="th"><img src="/yt-vanessa.jpg" alt="Testimonio de Vanessa Marrero" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Aluciné cómo en tan solo dos reuniones fue capaz de captar mi esencia, mi forma de comunicarme.»</p><span class="vid-n">vanessa marrero · finanzas para negocios</span></a>
-      <figure class="cap rev"><img src="/assets/wol/vane-pelos-de-punta.webp" alt="Mensaje de Vanessa Marrero: WOW Dani, pelos de punta al leer esto, qué bien has captado mi voz y mi historia" width="375" height="145" loading="lazy"><figcaption>vanessa marrero · al leer su copy</figcaption></figure>
-      <div class="res rev"><b>24 ventas</b><span>de su programa de 1.636€ en el lanzamiento de enero de 2026. La publicidad en frío devolvió tres veces lo invertido.</span></div>
       <figure class="q rev"><blockquote>«Los textos parecen que hayan sido escritos por el propio cliente, sabe detectar el tono de comunicación de cada marca.»</blockquote><figcaption><img src="/li-monleon.png" alt=""><span>David Monleón<small>consultor vsl · estratega de publicidad</small></span><span class="li">in</span></figcaption></figure>
-      <a class="vid rev" href="https://www.youtube.com/watch?v=3PVCFX-8qu0" target="_blank" rel="noopener"><div class="th"><img src="/yt-zeke.jpg" alt="Testimonio de Zeke Novarino" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Sin sonar a un vende humo o a alguien que promete demasiado.»</p><span class="vid-n">zeke novarino · en vídeo</span></a>
       <figure class="q rev"><blockquote>«Tiene un don especial para conectar con sus clientes, hablar como si fueran ellos pero adecuando el mensaje para que funcione infinitamente mejor.»</blockquote><figcaption><img src="/li-minano.png" alt=""><span>Manuel Miñano<small>empresario · consultor</small></span><span class="li">in</span></figcaption></figure>
+      <figure class="cap rev"><img src="/assets/wol/manuel-alerta.webp" alt="Mensaje de Manuel Miñano: esta página es la mejor que has escrito para nosotros, está 100% alineada con lo que somos" width="563" height="352" loading="lazy"><figcaption>manuel miñano · por mensaje</figcaption></figure>
+      <figure class="cap rev"><img src="/assets/wol/jose-top.webp" alt="WhatsApp de José Muñoz: totalmente, acabo de leerlo y es top Dani" width="710" height="506" loading="lazy"><figcaption>josé muñoz · por whatsapp</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- ============ CTA DEL MEDIO ============ -->
+<style>
+.cta-banda{background:var(--accent);color:var(--on-accent);padding:80px 0;text-align:center}
+.cta-banda h2{margin:0 auto 14px;font-family:var(--font-display);font-weight:900;font-stretch:78%;font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spacing:-.035em;max-width:20ch}
+.cta-banda p{margin:0 auto 32px;font-size:19px;max-width:46ch}
+.cta-banda .cta-xl{background:var(--bg);color:var(--ink)}
+.cta-banda .cta-nota{color:var(--on-accent);opacity:.75}
+</style>
+<section class="cta-banda">
+  <div class="w rev">
+    <h2>¿Y el tuyo? ¿Qué está pidiendo ahora mismo?</h2>
+    <p>Diez minutos de preguntas y te llevas un informe hecho a la medida de tu negocio.</p>
+    <a class="cta-xl" href="/el-diagnostico/" data-cta="medio">Descubre qué pide tu negocio hoy <span>→</span></a>
+    <span class="cta-nota">gratis · el informe es tuyo</span>
   </div>
 </section>
 
@@ -305,12 +376,12 @@ img{max-width:100%}
   <div class="w">
     <div class="ag-g rev">
       <a class="vid" href="https://www.youtube.com/watch?v=wxXWydbZA6U" target="_blank" rel="noopener"><div class="th"><img src="/yt-victoralcazar.jpg" alt="Testimonio de Víctor Alcázar, Digital Riders" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Hemos probado todo tipo de metodologías y todo tipo de fórmulas y de profesionales en cuanto al copy para hacer nuestros lanzamientos y no conseguíamos ni la experiencia ni los resultados que buscábamos.»</p><span class="vid-n">víctor alcázar · coo de digital riders</span></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=MvuuZ2ZtaGo" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/MvuuZ2ZtaGo/hqdefault.jpg" alt="Testimonio de Yan Vispo" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Hemos trabajado con muchos freelance […] y con nadie a nivel de copy nos hemos sentido tan a gusto.»</p><span class="vid-n">yan vispo · fundador de rumbo eficiente</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=MvuuZ2ZtaGo" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/MvuuZ2ZtaGo/hqdefault.jpg" alt="Testimonio de Yan Vispo" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"/></svg></span></div><p class="vid-q">«Hemos trabajado con muchos freelance […] y con nadie a nivel de copy nos hemos sentido tan a gusto.»</p><span class="vid-n">yan vispo · cuando era fundador de proelia digital</span></a>
     </div>
     <div class="ag-dato rev">
       <div><img class="lg" src="/logos/digitalriders.webp" alt="Digital Riders"><p><b>Más de tres años seguidos</b> con Digital Riders y muchos lanzamientos de seis cifras con sus clientes.</p></div>
       <div><img class="lg" src="/logos/crecesinlimite.svg" alt="CRECE"><p><b>Anuncios para más de 30</b> de los clientes de CRECE.</p></div>
-      <div><img class="lg bl" src="/logos/proelia.svg" alt="Proelia Digital"><p><b>Lanzamientos</b> para los clientes de Proelia Digital.</p></div>
+      <div><img class="lg bl" src="/logos/proelia.svg" alt="Proelia Digital"><p><b>Lanzamientos</b> para varios de sus clientes, y su propia web y su funnel de email.</p></div>
     </div>
     <div class="rev" style="margin-top:40px;max-width:760px">
       <figure class="q marti" style="margin:0"><blockquote>«Hemos coincidido en muchos proyectos con Dani como copy. La verdad es que es un apasionado de lo que hace, y eso se nota. A mí siempre me da la tranquilidad de que cumple en plazos y entregas, algo importantísimo cuando trabajas en proyectos grandes.»</blockquote><figcaption><img src="/marti-gamarra.jpg" alt=""><span>Martí Gamarra<small>fundador de CRECE</small></span></figcaption></figure>
@@ -349,7 +420,8 @@ img{max-width:100%}
 .fila.inv{animation-direction:reverse;animation-duration:85s}
 .muro:hover .fila{animation-play-state:paused}
 .fila figure{margin:0;flex:none;background:#fff;padding:6px;height:190px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.fila img{height:100%;width:auto;display:block}
+.fila figure{display:flex;align-items:center}
+.fila img{height:auto;max-height:100%;width:auto;max-width:460px;display:block;object-fit:contain}
 @keyframes corre{to{transform:translateX(-50%)}}
 @media (max-width:760px){.fila figure{height:140px}}
 @media (prefers-reduced-motion:reduce){.fila{width:auto;flex-wrap:wrap;justify-content:center;padding:0 20px}.fila figure.dup{display:none}}
@@ -383,8 +455,8 @@ img{max-width:100%}
 .diag .hotmart{margin:26px 0 0;max-width:360px}
 .diag .hotmart img{display:block;width:100%;border:1px solid var(--line)}
 .diag .hotmart figcaption{margin-top:8px;font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle)}
-.cta{margin-top:36px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.cta .mono{font-size:12px}
+.cta-final{margin:72px auto 0;padding:56px 24px;text-align:center;border:2px solid var(--accent);max-width:820px}
+.cta-final .cta-xl{font-size:clamp(22px,2.4vw,30px);padding:26px 44px}
 .informe-mock{margin:0;background:#FAFAF7;color:#0A0A0A;padding:26px 26px 22px;border-top:6px solid var(--accent);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(1.2deg);max-width:440px;justify-self:center;width:100%}
 .informe-mock figcaption{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#6b6b66;margin-bottom:14px}
 .informe-mock p{margin:0}
@@ -419,10 +491,6 @@ img{max-width:100%}
           <p>Lo diseñé para venderlo, y hasta estuvo a la venta en Hotmart. Hoy es gratis.</p>
           <p>Un aviso: rellénalo con cariño. Tardas lo mismo y, tomándotelo en serio, te llevas un informe accionable como Dios manda.</p>
         </div>
-        <div class="cta">
-          <a class="dg-btn dg-btn--primario dg-btn--grande" id="cta-diag" href="/el-diagnostico/">descubre qué pide tu negocio hoy <span class="dg-arrow">→</span></a>
-          <span class="mono">diez minutos · gratis · un informe hecho para tu negocio</span>
-        </div>
         <figure class="hotmart"><img src="/hotmart-diagnostico-147.png" alt="Panel de Hotmart con El Diagnóstico y su precio base de 147 US$" width="870" height="626" loading="lazy"><figcaption>así estaba en hotmart: precio base, 147 us$</figcaption></figure>
       </div>
       <figure class="informe-mock" aria-label="Informe de ejemplo">
@@ -433,6 +501,10 @@ img{max-width:100%}
         <div class="im-fuga"><span>fuga principal</span><b>Tu lista está dormida</b></div>
         <div class="im-fuga"><span>tu primera victoria, esta semana</span>Escribe y manda un email que enseñe algo concreto, con un enlace a tu oferta al final.</div>
       </figure>
+    </div>
+    <div class="cta-final rev">
+      <a class="cta-xl" id="cta-diag" href="/el-diagnostico/" data-cta="final">Descubre qué pide tu negocio hoy <span>→</span></a>
+      <span class="cta-nota">diez minutos · gratis · un informe hecho para tu negocio</span>
     </div>
   </div>
 </section>
@@ -447,13 +519,10 @@ img{max-width:100%}
     ['maravilla.webp','Mensaje de un cliente: me parece de maravilla absolutamente todo'],
     ['propuesta-innovadora.webp','Mensaje de un cliente: me han llegado propuestas de muchísimas agencias y esta vez me lo estoy pensando'],
     ['emails-whatsapp.webp','Mensaje de un cliente: súper bien los emails y whatsapp, me han molado mucho'],
-    ['vane-wow-copys.webp','Mensaje de Vanessa Marrero: alucinante cómo has captado mi proyecto y mi esencia'],
-    ['jose-top.webp','WhatsApp de José Muñoz: acabo de leerlo y es top'],
-    ['manuel-alerta.webp','Mensaje de Manuel Miñano: la mejor página que has escrito para nosotros'],
     ['yan-vispo-email-5.webp','Mensaje de Yan Vispo: el email 5 es de lo mejor que he leído en mucho tiempo']
   ];
   const fig = (c, dup) => `<figure${dup ? ' class="dup" aria-hidden="true"' : ''}><img src="/assets/wol/${c[0]}" alt="${dup ? '' : c[1]}"></figure>`;
-  const a = caps.slice(0, 5), b = caps.slice(5);
+  const a = caps, b = caps.slice().reverse();
   const fila = (lista) => lista.map(c => fig(c, false)).join('') + lista.map(c => fig(c, true)).join('');
   document.getElementById('fila1').innerHTML = fila(a);
   document.getElementById('fila2').innerHTML = fila(b);
@@ -467,7 +536,7 @@ img{max-width:100%}
   const cierre = document.querySelector('.cierre');
   const obsC = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { t('resultados_cierre_visto'); obsC.disconnect(); } }), { threshold: 0.3 });
   if (cierre) obsC.observe(cierre);
-  document.getElementById('cta-diag').addEventListener('click', () => t('clic_diagnostico', { origen: 'resultados' }));
+  document.querySelectorAll('[data-cta]').forEach(b => b.addEventListener('click', () => t('clic_diagnostico', { origen: 'resultados', boton: b.dataset.cta })));
 }
 </script>
 </body>
