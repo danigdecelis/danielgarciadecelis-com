@@ -154,6 +154,12 @@ html{scroll-behavior:smooth}
 .serv-lista li:last-child{border-bottom:1px solid var(--line)}
 .serv-lista .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-subtle);padding-top:5px}
 .serv-lista b{color:var(--ink);font-weight:700}
+.vid-solo{max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.vid-solo .vid{width:100%}
+.vid-solo .jose-frase{align-items:center;max-width:720px}
+.vid-solo .jose-frase figcaption{padding-top:16px}
+.videos2.tres{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media (max-width:820px){.videos2.tres{grid-template-columns:minmax(0,1fr)}.vid-solo{gap:20px}}
 .videos2.cuatro{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .ucom-res{margin:0;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.5;color:var(--ink-accent)}
 .hero-aut{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.5;color:var(--ink-muted);flex-basis:100%}
@@ -265,9 +271,25 @@ html{scroll-behavior:smooth}
       </div>
     </div>
   </section>
-
-  <!-- Identificación (30-nov-2026, clase 6 de María; titular y frase clave del 7-dic-2026, clase 7): sin botón -->
+  <!-- Testimonio de José Muñoz, solo y centrado (21-dic-2026) -->
   <section class="sec" style="background: var(--bg-raised);">
+    <div class="wrap">
+      <div class="row">
+        <div class="rail"></div>
+        <div class="cnt">
+          <div class="vid-solo">
+            <a class="vid vid-hero" href="https://www.youtube.com/watch?v=Q8IGzGJKQDs" target="_blank" rel="noopener"><div class="th"><img src="/yt-josemunoz.jpg" alt="Testimonio de José Muñoz" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"></path></svg></span></div></a>
+            <figure class="jose-frase">
+              <blockquote>«Busqué mucho a los mejores profesionales, me entrevisté con muchísimos y creé un equipo entre los que está Dani. Aporta más que la parte de copy: una parte que suma, más analítica, de visión global.»</blockquote>
+              <figcaption><div class="vid-nombre">José Muñoz</div><div class="vid-rol">programa in · inversión inmobiliaria</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Identificación (30-nov-2026, clase 6 de María; titular y frase clave del 7-dic-2026, clase 7): sin botón -->
+  <section class="sec">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
@@ -285,9 +307,22 @@ html{scroll-behavior:smooth}
       </div>
     </div>
   </section>
-
-
-
+  <!-- Testimonio de Víctor Alcázar, solo y centrado (21-dic-2026) -->
+  <section class="sec" style="background: var(--bg-raised);">
+    <div class="wrap">
+      <div class="row">
+        <div class="rail"></div>
+        <div class="cnt">
+          <div class="vid-solo">
+            <a class="vid" href="https://www.youtube.com/watch?v=wxXWydbZA6U" target="_blank" rel="noopener">
+              <div class="th"><img src="/yt-victoralcazar.jpg" alt="Testimonio de Víctor Alcázar" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"></path></svg></span></div>
+              <div><div class="vid-nombre">Víctor Alcázar</div><div class="vid-rol">agencia riders · agencia de lanzamientos</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="sec">
     <div class="wrap">
       <div class="row">
@@ -314,26 +349,34 @@ html{scroll-behavior:smooth}
       </div>
     </div>
   </section>
-
-  <!-- Testimonios en vídeo (7-dic-2026): justo después del método, para repartir la prueba social -->
+  <!-- ============ SERVICIOS · infoproductores ============ -->
+  <!-- 7-dic-2026 (clase 7): una línea por servicio; cada una enlazará a su página cuando exista -->
+  <section id="servicios" class="sec">
+    <div class="wrap">
+      <div class="row">
+        <div class="rail"></div>
+        <div class="cnt">
+          <h2 class="h-sec">Qué hago por ti</h2>
+          <ul class="serv-lista">
+            <li><span class="k">dirección</span><div><b>Consultoría estratégica.</b> Dirijo la estrategia de comunicación de tu negocio y tu equipo la ejecuta. Cuando cada canal hace lo que le toca, deja de escaparse dinero por los huecos.</div></li>
+            <li><span class="k">lanzamientos</span><div><b>Lanzamientos.</b> Todas las piezas, de la captación al siguiente lanzamiento, con una sola voz, para vender todas las plazas.</div></li>
+            <li><span class="k">embudos</span><div><b>Embudos evergreen.</b> El embudo que vende cada día, con una publicidad que se paga sola.</div></li>
+            <li><span class="k">anuncios</span><div><b>Anuncios.</b> Guiones y copys para vídeo y estáticos, con los ángulos validados antes de escribir.</div></li>
+            <li><span class="k">email marketing</span><div><b>Email marketing.</b> Lo que le cuentas a tu lista todo el año, para que compre también cuando no lanzas.</div></li>
+          </ul>
+          <div class="cta-fila hero-ctas"><a class="dg-btn dg-btn--primario dg-btn--grande" href="/direccion/solicitud/">cuéntame tu negocio <span class="dg-arrow">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Tres testimonios en vídeo tras los servicios (21-dic-2026) -->
   <section class="sec" style="background: var(--bg-raised);">
     <div class="wrap">
       <div class="row">
         <div class="rail"></div>
         <div class="cnt">
           <h2 class="h-sec">Ellos te cuentan</h2>
-          <div class="jose">
-            <a class="vid vid-hero" href="https://www.youtube.com/watch?v=Q8IGzGJKQDs" target="_blank" rel="noopener"><div class="th"><img src="/yt-josemunoz.jpg" alt="Testimonio de José Muñoz" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"></path></svg></span></div></a>
-            <figure class="jose-frase">
-              <blockquote>«Busqué mucho a los mejores profesionales, me entrevisté con muchísimos y creé un equipo entre los que está Dani. Aporta más que la parte de copy: una parte que suma, más analítica, de visión global.»</blockquote>
-              <figcaption><div class="vid-nombre">José Muñoz</div><div class="vid-rol">programa in · inversión inmobiliaria</div></figcaption>
-            </figure>
-          </div>
-          <div class="videos2 cuatro">
-            <a class="vid" href="https://www.youtube.com/watch?v=wxXWydbZA6U" target="_blank" rel="noopener">
-              <div class="th"><img src="/yt-victoralcazar.jpg" alt="Testimonio de Víctor Alcázar" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"></path></svg></span></div>
-              <div><div class="vid-nombre">Víctor Alcázar</div><div class="vid-rol">agencia riders · agencia de lanzamientos</div></div>
-            </a>
+          <div class="videos2 tres">
             <a class="vid" href="https://www.youtube.com/watch?v=3PVCFX-8qu0" target="_blank" rel="noopener">
               <div class="th"><img src="/yt-zeke.jpg" alt="Testimonio de Zeke Novarino" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#0a0b0d"></path></svg></span></div>
               <div><div class="vid-nombre">Zeke Novarino</div><div class="vid-rol">marca personal · speaker internacional</div></div>
@@ -351,7 +394,6 @@ html{scroll-behavior:smooth}
       </div>
     </div>
   </section>
-
   <!-- El regalo, vendido (8-dic-2026, clase 8 de María + Optiniser): qué se lleva, cuánto tarda y un informe de ejemplo -->
   <section class="sec" id="regalo">
     <div class="wrap">
@@ -389,26 +431,12 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <!-- ============ SERVICIOS · infoproductores ============ -->
-  <!-- 7-dic-2026 (clase 7): una línea por servicio; cada una enlazará a su página cuando exista -->
-  <section id="servicios" class="sec">
-    <div class="wrap">
-      <div class="row">
-        <div class="rail"></div>
-        <div class="cnt">
-          <h2 class="h-sec">Qué hago por ti</h2>
-          <ul class="serv-lista">
-            <li><span class="k">dirección</span><div><b>Consultoría estratégica.</b> Dirijo la estrategia de comunicación de tu negocio y tu equipo la ejecuta. Cuando cada canal hace lo que le toca, deja de escaparse dinero por los huecos.</div></li>
-            <li><span class="k">lanzamientos</span><div><b>Lanzamientos.</b> Todas las piezas, de la captación al siguiente lanzamiento, con una sola voz, para vender todas las plazas.</div></li>
-            <li><span class="k">embudos</span><div><b>Embudos evergreen.</b> El embudo que vende cada día, con una publicidad que se paga sola.</div></li>
-            <li><span class="k">anuncios</span><div><b>Anuncios.</b> Guiones y copys para vídeo y estáticos, con los ángulos validados antes de escribir.</div></li>
-            <li><span class="k">email marketing</span><div><b>Email marketing.</b> Lo que le cuentas a tu lista todo el año, para que compre también cuando no lanzas.</div></li>
-          </ul>
-          <div class="cta-fila hero-ctas"><a class="dg-btn dg-btn--primario dg-btn--grande" href="/direccion/solicitud/">cuéntame tu negocio <span class="dg-arrow">→</span></a></div>
-        </div>
-      </div>
-    </div>
-  </section>
+
+
+
+
+
+
 
   <!-- Testimonios escritos (7-dic-2026, clase 7): el resultado delante de cada uno, dos hileras de tres -->
   <section class="sec" style="background: var(--bg-raised);">
