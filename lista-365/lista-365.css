@@ -283,3 +283,30 @@ figcaption b{font-weight:700}
 .capas p{margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--ink-muted)}
 #voz .dos .t3{margin-bottom:18px}
 @media(max-width:860px){.cincuenta,.capas{grid-template-columns:minmax(0,1fr)}}
+
+/* v4 · 22-dic, feedback de Alex */
+.tercio{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+.tercio b{font-size:clamp(64px,8vw,104px)}
+.fija{display:none}
+@media(max-width:860px){
+.tercio{grid-template-columns:minmax(0,1fr)}
+.fija{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.fija.on{transform:none}
+.fija .dg-btn{width:100%;justify-content:space-between}
+body{padding-bottom:76px}
+.capturas div{min-height:110px}
+}
+@media(max-width:600px){
+main>section>.w{padding-top:44px!important;padding-bottom:44px!important}
+.sep{margin-top:36px!important}
+.mira{gap:10px}.mira li{padding:20px 18px}.mira li p{font-size:15.5px;line-height:1.5}.mira .hallazgo{margin-top:12px;padding:10px 12px;font-size:15px}
+.pasos{gap:14px!important}.pasos p{font-size:15px}
+.casos li{padding:22px 20px}.casos p{font-size:15.5px}
+.capas{gap:10px;margin-top:24px}.capas li{padding:18px}.capas b{margin-top:0}
+.capturas{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px}
+.capturas li{flex:0 0 78%;scroll-snap-align:start}
+.gar article{padding:22px 18px}.gar li{padding:8px 0;font-size:15.5px}.gar figure{margin-top:18px;padding-top:18px}
+.nichos ul{gap:6px}.nichos li{padding:5px 9px;font-size:12.5px}
+.logos{row-gap:18px}
+.dos{gap:24px}
+}
