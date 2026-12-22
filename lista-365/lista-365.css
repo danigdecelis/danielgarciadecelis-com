@@ -326,3 +326,11 @@ main>section>.w{padding-top:44px!important;padding-bottom:44px!important}
 .hallazgo.grande{margin-top:28px;padding:20px 22px;border-left:4px solid var(--accent);background:var(--bg-alt,#f4f1ea);font-size:18px;line-height:1.5}
 .hallazgo.grande .mono{display:block;margin-bottom:6px;font-size:13px}
 .jose-g.uno{align-items:center}
+/* v7 · orden nuevo y caso doble */
+#de-donde .dosl li{background:var(--bg-raised)}
+#lista-sola .casos li{background:var(--bg-raised);border-color:transparent}
+.hueso .garantia{background:var(--bg)}
+.casos .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.casos .par b{font-size:clamp(40px,4.6vw,60px)}
+.casos.uno li+li{margin-top:0}
+@media (max-width:760px){.casos .par{grid-template-columns:minmax(0,1fr);gap:28px}}
