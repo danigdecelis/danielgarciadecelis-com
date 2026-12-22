@@ -310,3 +310,19 @@ main>section>.w{padding-top:44px!important;padding-bottom:44px!important}
 .logos{row-gap:18px}
 .dos{gap:24px}
 }
+/* v5 · 60% y reapertura */
+.casos.uno{grid-template-columns:minmax(0,1fr);margin-top:36px}
+.casos.uno li{border-top:4px solid var(--accent)}
+.txt .golpe-l{margin-top:18px;font-size:clamp(20px,2.2vw,24px);color:var(--ink)}
+#de-donde .lead{margin-top:16px}
+.tercio p strong{color:var(--ink);font-weight:700}
+.tercio p+p{margin-top:8px}
+/* v6 · recorte y formulario en dos pasos */
+#formulario fieldset{border:0;padding:0;margin:0;min-width:0}
+#formulario fieldset:not([hidden]){display:contents}
+#formulario fieldset[hidden]{display:none}
+#paso-n{margin-bottom:8px;color:var(--ink-muted)}
+.mira.corta li p{margin-top:6px}
+.hallazgo.grande{margin-top:28px;padding:20px 22px;border-left:4px solid var(--accent);background:var(--bg-alt,#f4f1ea);font-size:18px;line-height:1.5}
+.hallazgo.grande .mono{display:block;margin-bottom:6px;font-size:13px}
+.jose-g.uno{align-items:center}
