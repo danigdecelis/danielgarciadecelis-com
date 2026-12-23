@@ -348,3 +348,12 @@ body.pasado .cab-btn{opacity:1;visibility:visible}
 @media(max-width:860px){.cab{position:static}.cab-btn{display:none}}
 .desde-cero{margin-top:28px!important;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-muted)}
 .desde-cero a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+/* v10 · orden final y scroll stoppers */
+.stopper{font-family:var(--font-display);font-weight:800;font-stretch:90%;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:0 0 22px}
+#de-donde .stopper{margin-top:56px;margin-bottom:14px}
+#de-donde .txt p{font-size:clamp(17px,1.6vw,19px)}
+#lista-sola .casos li{background:var(--bg)}
+#estudio .mira li{background:var(--bg)}
+#estudio .hallazgo.grande{background:var(--bg)}
+#garantias .gar article{background:var(--bg-raised)}
+#otra-vez .garantia{background:var(--bg-raised)}
