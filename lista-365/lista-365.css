@@ -357,3 +357,14 @@ body.pasado .cab-btn{opacity:1;visibility:visible}
 #estudio .hallazgo.grande{background:var(--bg)}
 #garantias .gar article{background:var(--bg-raised)}
 #otra-vez .garantia{background:var(--bg-raised)}
+/* v11 · scroll stoppers grandes y casos en su propia sección */
+.stopper.grande{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.03em;font-weight:900;max-width:16ch;margin:clamp(64px,9vw,112px) 0 clamp(32px,4vw,48px)}
+#lista-sola .stopper.grande{margin-bottom:0}
+#de-donde .stopper.grande{margin-top:clamp(64px,9vw,112px);margin-bottom:clamp(28px,3.6vw,40px)}
+.intro-casos{margin:0 0 24px;color:var(--ink-muted)}
+#casos .casos li{background:var(--bg-raised);border-top:4px solid var(--accent)}
+#casos .casos.uno{margin-top:0}
+#estudio .mira li{background:var(--bg-raised)}
+#estudio .hallazgo.grande{background:var(--bg-raised)}
+#garantias .gar article{background:var(--bg)}
+#otra-vez .garantia{background:var(--bg)}
