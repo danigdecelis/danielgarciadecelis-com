@@ -336,3 +336,13 @@ main>section>.w{padding-top:44px!important;padding-bottom:44px!important}
 @media (max-width:760px){.casos .par{grid-template-columns:minmax(0,1fr);gap:28px}}
 /* v8 · subrayado del subtítulo */
 .subr{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.22em;text-underline-offset:.18em;text-decoration-skip-ink:none}
+/* v9 · feedback de Alex: cabecera con botón, atrás y no cualifica */
+.cab{position:sticky;top:0;z-index:40}
+.cab div{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cab-btn{padding:10px 16px;font-size:13px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+body.pasado .cab-btn{opacity:1;visibility:visible}
+.botones2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.botones2 .dg-btn{flex:1}
+.atras{background:none;border:0;padding:12px 4px;font-family:var(--font-mono);font-size:14px;color:var(--ink-muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#fuera p{margin-top:12px}
+@media(max-width:860px){.cab{position:static}.cab-btn{display:none}}

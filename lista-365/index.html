@@ -24,7 +24,7 @@
 </head>
 <body data-theme="venta">
 
-<header class="cab"><div><img src="img/logo.png" alt="Daniel García de Celis" width="187" height="28"></div></header>
+<header class="cab"><div><img src="img/logo.png" alt="Daniel García de Celis" width="187" height="28"><button class="dg-btn dg-btn--primario cab-btn" type="button" data-form tabindex="-1" aria-hidden="true">quiero mi estudio gratuito <span class="dg-arrow">→</span></button></div></header>
 
 <main>
 <!-- 1 · Promesa y botón -->
@@ -35,7 +35,7 @@
     <p class="sub">Yo diseño la estrategia y escribo cada email con tu voz para que <span class="subr">vendas todos los meses y no solo cuando lanzas</span>.</p>
     <p class="garantia">Si a los 90 días tu lista no vende más que hoy fuera de tus lanzamientos, sigo trabajando gratis hasta que lo haga.</p>
     <div class="accion">
-      <button class="dg-btn dg-btn--primario" type="button" data-form>quiero el estudio gratuito de mi lista <span class="dg-arrow">→</span></button>
+      <button class="dg-btn dg-btn--primario" type="button" data-form>quiero mi estudio gratuito <span class="dg-arrow">→</span></button>
       <p class="mono">Gratis y sin compromiso. Miro tu cuenta de email por dentro y en menos de 24 horas desde que me des acceso lo tengo hecho.</p>
     </div>
   </div>
@@ -98,7 +98,7 @@
   </ol>
   <p class="hallazgo grande"><span class="mono">en la cuenta de un cliente</span>Un formulario mal conectado dejó a más de 19.000 personas que llegaron por anuncios meses sin recibir un solo email. En esos meses, esos anuncios costaron más de 100.000€.</p>
   <p class="garantia datos"><strong>Solo miro, no toco nada.</strong> Me invitas como usuario, sin darme tu contraseña, y si no seguimos me quitas el acceso.</p>
-  <div class="accion" style="margin-top:28px"><button class="dg-btn dg-btn--primario" type="button" data-form>quiero el estudio gratuito de mi lista <span class="dg-arrow">→</span></button></div>
+  <div class="accion" style="margin-top:28px"><button class="dg-btn dg-btn--primario" type="button" data-form>quiero mi estudio gratuito <span class="dg-arrow">→</span></button></div>
 </div></section>
 
 <!-- 5 · «Me va a volver a pasar» -->
@@ -161,7 +161,7 @@
       <figure><img src="img/monleon.jpg" alt="" width="52" height="52"><div><blockquote>«Las fechas las cumple a rajatabla.»</blockquote><figcaption><b>David Monleón</b> consultor VSL y estratega de publicidad</figcaption></div></figure>
     </article>
   </div>
-  <div class="accion" style="margin-top:28px"><button class="dg-btn dg-btn--primario" type="button" data-form>quiero el estudio gratuito de mi lista <span class="dg-arrow">→</span></button></div>
+  <div class="accion" style="margin-top:28px"><button class="dg-btn dg-btn--primario" type="button" data-form>quiero mi estudio gratuito <span class="dg-arrow">→</span></button></div>
 </div></section>
 
 <!-- 12 · Preguntas -->
@@ -182,7 +182,7 @@
 <section class="final" id="cierre"><div class="w">
   <h2 class="t1"><span>Descubre cómo vender</span><span>todos los meses con tu lista</span></h2>
   <p>Contestas cuatro preguntas, me dejas tus datos y te llamo yo ese mismo día. En menos de 24 horas desde que me des acceso, tu estudio está hecho.</p>
-  <button class="dg-btn dg-btn--primario" type="button" data-form>quiero el estudio gratuito de mi lista <span class="dg-arrow">→</span></button>
+  <button class="dg-btn dg-btn--primario" type="button" data-form>quiero mi estudio gratuito <span class="dg-arrow">→</span></button>
   <p class="chico">Solo incorporo 3 clientes nuevos al mes, porque me encargo yo de todo en persona: sin intermediarios ni asistentes virtuales.</p>
 </div></section>
 
@@ -192,7 +192,7 @@
   <nav class="legal mono" aria-label="Legal"><a href="/aviso-legal/">aviso legal</a><a href="/privacidad/">privacidad</a><a href="/cookies/">cookies</a></nav>
 </div></footer>
 
-<div class="fija" id="fija" aria-hidden="true"><button class="dg-btn dg-btn--primario" type="button" data-form tabindex="-1">quiero el estudio gratuito de mi lista <span class="dg-arrow">→</span></button></div>
+<div class="fija" id="fija" aria-hidden="true"><button class="dg-btn dg-btn--primario" type="button" data-form tabindex="-1">quiero mi estudio gratuito <span class="dg-arrow">→</span></button></div>
 
 <!-- Formulario: se abre encima de la página -->
 <dialog id="caja" aria-labelledby="caja-t">
@@ -216,10 +216,16 @@
     <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
     <div><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" required></div>
     <div class="todo"><label for="f-web">Tu web o tu Instagram</label><input id="f-web" name="web" required></div>
-    <div class="todo"><button class="dg-btn dg-btn--primario" type="submit">quiero que me llames <span class="dg-arrow">→</span></button></div>
+    <div class="todo botones2"><button class="atras" type="button" id="atras">← atrás</button><button class="dg-btn dg-btn--primario" type="submit">quiero que me llames <span class="dg-arrow">→</span></button></div>
     <p class="mono todo" id="estado" aria-live="polite">Solo uso tus datos para llamarte y preparar tu estudio. <a href="/privacidad/" target="_blank">Privacidad</a>.</p>
     </fieldset>
   </form>
+  <div id="fuera" role="status" tabindex="-1" hidden>
+    <h2 class="t3">Lista 365 todavía no es para ti</h2>
+    <p>Lista 365 trabaja sobre una lista que ya existe: la estudio, la arreglo y la pongo a vender todos los meses. Sin lista, lo primero es construirla, y no te voy a llamar para venderte algo que hoy no te sirve.</p>
+    <p>Lo que sí te puede servir ahora es El Desglose: los 31 emails de un lanzamiento real, desglosados uno a uno, para que en tu próximo lanzamiento sepas qué email mandar cada día y por qué.</p>
+    <a class="dg-btn dg-btn--primario" style="margin-top:20px" href="/el-desglose/?utm_source=lista-365&amp;utm_medium=web&amp;utm_campaign=no-cualifica">ver El Desglose <span class="dg-arrow">→</span></a>
+  </div>
   <div id="hecho" role="status" tabindex="-1" hidden>
     <h2 class="t3">Recibido. Te llamo yo hoy mismo.</h2>
     <p>Para ir más rápido, ten a mano dos cosas: el acceso a tu herramienta de email, para invitarme como usuario, y una captura de tus ventas por mes del último año.</p>
@@ -235,8 +241,8 @@
   const caja = $('caja'), formulario = $('formulario');
   // Botón fijo en móvil: aparece al pasar la cabecera y se esconde en el cierre
   const fija = $('fija'), vistos = new Set();
-  new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); fija.classList.toggle('on', !vistos.size); }).observe(document.querySelector('#promesa .accion'));
-  new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); fija.classList.toggle('on', !vistos.size); }).observe($('cierre'));
+  new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); fija.classList.toggle('on', !vistos.size); document.body.classList.toggle('pasado', !vistos.size); }).observe(document.querySelector('#promesa .accion'));
+  new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); fija.classList.toggle('on', !vistos.size); document.body.classList.toggle('pasado', !vistos.size); }).observe($('cierre'));
   document.querySelectorAll('[data-form]').forEach(b => b.addEventListener('click', () => caja.showModal()));
   $('cerrar').addEventListener('click', () => caja.close());
   // Paso 1 (cualificación) → paso 2 (datos)
@@ -244,6 +250,12 @@
   $('seguir').addEventListener('click', () => {
     const malo = [...p1.querySelectorAll('select')].find(s => !s.checkValidity());
     if (malo) { malo.reportValidity(); return; }
+    // Sin lista y facturando menos de 10.000€ al mes: no cualifica, no se piden datos
+    if ($('f-lista').value === 'No tengo lista' && $('f-fact').value === 'Menos de 10.000€') {
+      formulario.hidden = true; $('cabeza').hidden = true; $('fuera').hidden = false; $('fuera').focus();
+      if (window.dgcTrack) window.dgcTrack('no_cualifica', {source: 'lista-365'});
+      return;
+    }
     p1.hidden = true; p1.disabled = false; p2.hidden = false; p2.disabled = false;
     $('paso-n').textContent = 'paso 2 de 2'; $('caja-t').textContent = 'Te llamo yo hoy mismo';
     $('paso-txt').textContent = 'Déjame tus datos y preparo tu estudio.';
@@ -251,6 +263,12 @@
     if (window.dgcTrack) window.dgcTrack('cualificado', {source: 'lista-365', lista: $('f-lista').value});
   });
   caja.addEventListener('click', e => { if (e.target === caja) caja.close(); });
+  $('atras').addEventListener('click', () => {
+    p2.hidden = true; p2.disabled = true; p1.hidden = false;
+    $('paso-n').textContent = 'paso 1 de 2'; $('caja-t').textContent = 'Cuatro preguntas antes de tu estudio';
+    $('paso-txt').textContent = 'Así sé si te puedo ayudar antes de llamarte.';
+    $('f-tipo').focus();
+  });
 
   // Vídeos: en la web se reproducen dentro de la página
   if (enWeb) document.querySelectorAll('a.vid').forEach(a => a.addEventListener('click', e => {
