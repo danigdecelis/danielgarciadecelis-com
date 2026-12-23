@@ -53,6 +53,8 @@ html{scroll-behavior:smooth}
 .nav-logo .nav-completo{display:block}
 .nav-logo .nav-simbolo{display:none}
 @media (max-width:640px){.nav-logo .nav-completo{display:none}.nav-logo .nav-simbolo{display:block}.nav-dcha{gap:14px}.nav-anclas{gap:12px;font-size:11px}}
+.nav-anclas a{white-space:nowrap}
+@media (max-width:640px){.nav-anclas a[href="/sobre-mi/"]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Servicios: dos puertas */
 .puertas2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -214,7 +216,7 @@ html{scroll-behavior:smooth}
   <nav class="dg-nav navp" style="position: sticky; top: 0; z-index: 10; background: var(--bg);">
     <a class="dg-nav__marca nav-logo" href="#top"><img class="nav-completo" src="/assets/logo/dgdc-horizontal-oscuro.svg" alt="Daniel García de Celis" width="200" height="30" style="height: 30px; width: auto;"><img class="nav-simbolo" src="/assets/logo/dgdc-simbolo-oscuro.svg" alt="Daniel García de Celis" style="height: 26px; width: auto;"></a>
     <div class="nav-dcha">
-      <nav class="nav-anclas" aria-label="Secciones"><a href="#metodo">cómo trabajo</a></nav>
+      <nav class="nav-anclas" aria-label="Secciones"><a href="#metodo">cómo trabajo</a><a class="nav-op" href="/resultados/">resultados</a><a class="nav-op" href="/sobre-mi/">sobre mí</a></nav>
       <a class="dg-btn dg-btn--primario" href="#top">newsletter</a>
     </div>
   </nav>
@@ -371,7 +373,7 @@ html{scroll-behavior:smooth}
         <div class="cnt">
           <h2 class="h-sec">Qué hago por ti</h2>
           <ul class="serv-lista">
-            <li><span class="k">dirección</span><div><b>Consultoría estratégica.</b> Dirijo la estrategia de comunicación de tu negocio y tu equipo la ejecuta. Cuando cada canal hace lo que le toca, deja de escaparse dinero por los huecos.</div></li>
+            <li><span class="k">dirección</span><div><b><a href="/direccion/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Consultoría estratégica</a>.</b> Dirijo la estrategia de comunicación de tu negocio y tu equipo la ejecuta. Cuando cada canal hace lo que le toca, deja de escaparse dinero por los huecos.</div></li>
             <li><span class="k">lanzamientos</span><div><b>Lanzamientos.</b> Todas las piezas, de la captación al siguiente lanzamiento, con una sola voz, para vender todas las plazas.</div></li>
             <li><span class="k">embudos</span><div><b>Embudos evergreen.</b> El embudo que vende cada día, con una publicidad que se paga sola.</div></li>
             <li><span class="k">anuncios</span><div><b>Anuncios.</b> Guiones y copys para vídeo y estáticos, con los ángulos validados antes de escribir.</div></li>
@@ -536,7 +538,6 @@ html{scroll-behavior:smooth}
         <a href="https://www.youtube.com/@danigdecelis" target="_blank" rel="noopener" aria-label="YouTube" style="display: inline-flex; color: var(--ink-subtle);"><svg width="20" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;">
-        <a href="/resultados/">resultados</a>
         <a class="js-aviso" href="/aviso-legal/">aviso legal</a>
         <a class="js-privacidad" href="/privacidad/">política de privacidad</a>
         <a href="/el-desglose/">el desglose</a>
