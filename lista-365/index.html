@@ -221,10 +221,12 @@
     </fieldset>
   </form>
   <div id="fuera" role="status" tabindex="-1" hidden>
-    <h2 class="t3">Lista 365 todavía no es para ti</h2>
-    <p>Lista 365 trabaja sobre una lista que ya existe: la estudio, la arreglo y la pongo a vender todos los meses. Sin lista, lo primero es construirla, y no te voy a llamar para venderte algo que hoy no te sirve.</p>
-    <p>Lo que sí te puede servir ahora es El Desglose: los 31 emails de un lanzamiento real, desglosados uno a uno, para que en tu próximo lanzamiento sepas qué email mandar cada día y por qué.</p>
+    <h2 class="t3">Amigo/a, lo siento mucho, pero Lista 365 todavía no es para ti</h2>
+    <p>Este servicio trabaja sobre una lista que ya existe: la estudio, veo por dónde falla y diseño una estrategia para ponerla a vender todos los meses.</p>
+    <p>Como no tienes lista, lo primero que haría es construirla, pero no quiero hacerte perder el tiempo llamándote para venderte algo que hoy no te sirve.</p>
+    <p>Lo que sí te puede servir ahora es El Desglose: 31 emails de lanzamientos reales, desglosados uno a uno, para que en el próximo que hagas tengas un arsenal completo de email marketing y además sepas qué email mandar cada día y por qué.</p>
     <a class="dg-btn dg-btn--primario" style="margin-top:20px" href="/el-desglose/?utm_source=lista-365&amp;utm_medium=web&amp;utm_campaign=no-cualifica">ver El Desglose <span class="dg-arrow">→</span></a>
+    <p class="desde-cero">Por otra parte, si entiendes que crear una lista desde cero es un proceso que requiere tiempo y vas a tener la paciencia suficiente y además tienes claro que quieres invertir en eso, <a href="#" id="desde-cero">haz clic aquí</a>.</p>
   </div>
   <div id="hecho" role="status" tabindex="-1" hidden>
     <h2 class="t3">Recibido. Te llamo yo hoy mismo.</h2>
@@ -263,6 +265,16 @@
     if (window.dgcTrack) window.dgcTrack('cualificado', {source: 'lista-365', lista: $('f-lista').value});
   });
   caja.addEventListener('click', e => { if (e.target === caja) caja.close(); });
+  // Sin lista, pero quiere construirla desde cero: pasa a dejar sus datos
+  $('desde-cero').addEventListener('click', e => {
+    e.preventDefault();
+    $('fuera').hidden = true; formulario.hidden = false; $('cabeza').hidden = false;
+    p1.hidden = true; p1.disabled = false; p2.hidden = false; p2.disabled = false;
+    $('paso-n').textContent = 'paso 2 de 2'; $('caja-t').textContent = 'Te llamo yo hoy mismo';
+    $('paso-txt').textContent = 'Déjame tus datos y vemos cómo construir tu lista desde cero.';
+    $('f-nombre').focus();
+    if (window.dgcTrack) window.dgcTrack('sin_lista_quiere_llamada', {source: 'lista-365'});
+  });
   $('atras').addEventListener('click', () => {
     p2.hidden = true; p2.disabled = true; p1.hidden = false;
     $('paso-n').textContent = 'paso 1 de 2'; $('caja-t').textContent = 'Cuatro preguntas antes de tu estudio';

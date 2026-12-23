@@ -346,3 +346,5 @@ body.pasado .cab-btn{opacity:1;visibility:visible}
 .atras{background:none;border:0;padding:12px 4px;font-family:var(--font-mono);font-size:14px;color:var(--ink-muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #fuera p{margin-top:12px}
 @media(max-width:860px){.cab{position:static}.cab-btn{display:none}}
+.desde-cero{margin-top:28px!important;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-muted)}
+.desde-cero a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
