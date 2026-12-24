@@ -52,6 +52,8 @@ html{scroll-behavior:smooth}
 .nav-anclas a:hover{color:var(--ink)}
 .nav-logo .nav-completo{display:block}
 .nav-logo .nav-simbolo{display:none}
+.eyebrow-movil{display:none}
+@media (max-width:640px){.eyebrow-movil{display:block}}
 @media (max-width:640px){.nav-logo .nav-completo{display:none}.nav-logo .nav-simbolo{display:block}.nav-dcha{gap:14px}.nav-anclas{gap:12px;font-size:11px}}
 .nav-anclas a{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -227,7 +229,7 @@ html{scroll-behavior:smooth}
       <div class="cnt cnt-hero">
         <div class="hero-grid">
           <div class="hero-head">
-            <div style="font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-subtle); margin-bottom: 28px;">copywriter estratega para infoproductores</div>
+            <div class="eyebrow-movil" style="font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-subtle); margin-bottom: 28px;">copywriter estratega</div>
             <h1 class="h-hero">Tus ideas, tus palabras, <span class="dg-mark">pero con mucha más fuerza</span></h1>
           </div>
           <div class="hero-txt">
