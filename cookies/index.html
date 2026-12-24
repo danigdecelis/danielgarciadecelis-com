@@ -23,7 +23,8 @@
   a:hover { color: var(--bone); }
   .barra { border-bottom: 1px solid var(--line); }
   .barra-in { max-width: 1120px; margin: 0 auto; padding: 15px 28px; display: flex; align-items: center; gap: 10px; }
-  .punto { width: 8px; height: 8px; background: var(--gold); }
+  .marca-logo { height: 38px; width: auto; display: block; }
+  @media (max-width: 480px) { .marca-logo { height: 32px; } }
   .marca { font-size: 13px; font-weight: 700; font-stretch: 88%; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone); }
   main { max-width: 760px; margin: 0 auto; padding: 56px 28px 40px; }
   .kicker { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--bone-2); margin: 0 0 18px; }
@@ -54,7 +55,7 @@
 </style>
 </head>
 <body>
-<div class="barra"><div class="barra-in"><div class="punto"></div><a class="marca" href="/">Daniel García de Celis</a></div></div>
+<div class="barra"><div class="barra-in"><a class="marca" href="/"><img class="marca-logo" src="/assets/logo/dgdc-horizontal-oscuro.svg" alt="Daniel García de Celis" width="300" height="38"></a></div></div>
 <main>
   <p class="kicker">legal</p>
   <h1>Política de cookies</h1>
