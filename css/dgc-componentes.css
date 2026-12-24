@@ -88,3 +88,7 @@ div.dg-cliente__logo { display: grid; place-items: center; font-family: var(--fo
 
 /* 7-dic-2026: en titulares y frases grandes, cada frase empieza en su propia línea (punto y aparte), y el corte dentro de cada una queda equilibrado */
 .frase{display:block;text-wrap:balance}
+
+/* Logo horizontal con descriptor «copywriter estratega»: necesita más alto que el anterior para que el descriptor se lea */
+img[src*="/dgdc-horizontal-"]{height:38px!important;width:auto!important}
+@media (max-width:480px){img[src*="/dgdc-horizontal-"]{height:32px!important}}
