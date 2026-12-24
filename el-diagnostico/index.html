@@ -23,7 +23,10 @@
   html { -webkit-font-smoothing: antialiased; }
   body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
   .wrap { max-width: 680px; margin: 0 auto; padding: 28px 16px 90px; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 11px; color: var(--tinta-3); margin-bottom: 34px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--tinta-3); margin-bottom: 34px; }
+  .top-logo { height: 38px; width: auto; display: block; }
+  @media (max-width: 480px) { .top-logo { height: 32px; } }
+  @media (max-width: 400px) { .top > span { display: none; } }
   .mark { background: linear-gradient(transparent 56%, var(--mark) 56%, var(--mark) 94%, transparent 94%); padding: 0 0.06em; }
   h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.08; font-weight: 800; font-stretch: 90%; margin: 0 0 18px; letter-spacing: -0.01em; }
   .lead { font-size: 18px; color: var(--tinta-2); margin: 0 0 22px; }
@@ -105,7 +108,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span>daniel garcía de celis</span><span>el diagnóstico</span></div>
+  <div class="top"><a href="/"><img class="top-logo" src="/assets/logo/dgdc-horizontal-claro.svg" alt="Daniel García de Celis" width="300" height="38"></a><span>el diagnóstico</span></div>
   <main id="app"><div class="centro">Cargando…</div></main>
   <div class="noprint" style="margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; display: flex; gap: 16px; flex-wrap: wrap;"><a href="/aviso-legal/" style="color: var(--tinta-3);">aviso legal</a> <a href="/privacidad/" style="color: var(--tinta-3);">privacidad</a> <a href="/cookies/" style="color: var(--tinta-3);">cookies</a> <a href="mailto:daniel@danielgarciadecelis.com" style="color: var(--tinta-3);">contacto</a></div>
 </div>
