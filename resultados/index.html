@@ -64,9 +64,8 @@ img{max-width:100%}
     <div>
       <span class="mono">clientes, resultados y lo que dicen de mí</span>
       <h1>Cada negocio cuenta su película. <span>Aquí la cuentan ellos.</span></h1>
-      <p>Infoproductores y agencias de lanzamientos, con sus nombres, sus caras y sus mensajes. Unos en vídeo, otros por WhatsApp y alguno que se vino arriba en Slack. Yo solo he puesto el orden.</p>
-      <a class="cta-xl" href="/el-diagnostico/" data-cta="arriba">Descubre qué pide tu negocio hoy <span>→</span></a>
-      <span class="cta-nota">diez minutos · gratis · un informe hecho para tu negocio</span>
+      <a class="cta-xl" href="https://wa.me/34628347382?text=Hola%20Daniel%2C%20vengo%20de%20tu%20p%C3%A1gina%20de%20resultados." target="_blank" rel="noopener" data-wa="arriba">Cuéntame tu lanzamiento por WhatsApp <span>→</span></a>
+      <span class="cta-nota">Contesto yo, no un setter de IA</span>
     </div>
   </div>
 </header>
@@ -191,6 +190,15 @@ img{max-width:100%}
       <div><p>Los números ya te los conté en el email.</p><p style="margin-top:14px">Esto no: lo que me escribió él cuando leyó los emails que le había escrito.</p></div>
       <figure class="cap"><img src="/assets/wol/jose-munoz-secuencia.webp" alt="WhatsApp de José Muñoz: tienes el tono cogido de la marca, me siento genial leyendo los emails, son mis ideas, mis palabras, pero con mucha más fuerza" width="1111" height="713" loading="lazy"><figcaption>josé muñoz · por whatsapp, al leer la secuencia de su lanzamiento</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="nl-banda">
+  <div class="w rev">
+    <h2>Lo que funciona y lo que no, <span>contado mientras lo hago.</span></h2>
+    <p>Lo que pruebo cada semana con mis clientes y en mi propio negocio. Con algo que puedes aplicar en el tuyo ese mismo día.</p>
+    <a class="cta-xl" href="/#lista" data-nl="tras-primer-caso">Apúntame a la newsletter <span>→</span></a>
+    <span class="cta-nota">gratis · te das de baja con un clic</span>
   </div>
 </section>
 
@@ -339,6 +347,10 @@ img{max-width:100%}
 
 <!-- ============ CTA DEL MEDIO ============ -->
 <style>
+.nl-banda{padding:90px 0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nl-banda h2{margin:0 auto 14px;font-family:var(--font-display);font-weight:900;font-stretch:78%;font-size:clamp(32px,4vw,54px);line-height:.98;letter-spacing:-.035em;max-width:22ch}
+.nl-banda h2 span{color:var(--accent)}
+.nl-banda p{margin:0 auto 32px;font-size:19px;max-width:46ch;color:var(--ink-muted)}
 .cta-banda{background:var(--accent);color:var(--on-accent);padding:80px 0;text-align:center}
 .cta-banda h2{margin:0 auto 14px;font-family:var(--font-display);font-weight:900;font-stretch:78%;font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spacing:-.035em;max-width:20ch}
 .cta-banda p{margin:0 auto 32px;font-size:19px;max-width:46ch}
@@ -348,9 +360,9 @@ img{max-width:100%}
 <section class="cta-banda">
   <div class="w rev">
     <h2>¿Y el tuyo? ¿Qué está pidiendo ahora mismo?</h2>
-    <p>Diez minutos de preguntas y te llevas un informe hecho a la medida de tu negocio.</p>
-    <a class="cta-xl" href="/el-diagnostico/" data-cta="medio">Descubre qué pide tu negocio hoy <span>→</span></a>
-    <span class="cta-nota">gratis · el informe es tuyo</span>
+    <p>Cuéntamelo por WhatsApp y te digo por dónde empezaría yo.</p>
+    <a class="cta-xl" href="https://wa.me/34628347382?text=Hola%20Daniel%2C%20vengo%20de%20tu%20p%C3%A1gina%20de%20resultados." target="_blank" rel="noopener" data-wa="medio">Escríbeme por WhatsApp <span>→</span></a>
+    <span class="cta-nota">Contesto yo, no un closer de ventas</span>
   </div>
 </section>
 
@@ -469,6 +481,14 @@ img{max-width:100%}
 .pie a{color:var(--ink-subtle)}
 @media (max-width:860px){.diag-g{grid-template-columns:minmax(0,1fr)}.informe-mock{transform:none}.cierre .tx,.diag .tx{font-size:17px}}
 </style>
+<section class="nl-banda">
+  <div class="w rev">
+    <h2>Lo que funciona y lo que no, <span>contado mientras lo hago.</span></h2>
+    <p>Lo que pruebo cada semana con mis clientes y en mi propio negocio. Con algo que puedes aplicar en el tuyo ese mismo día.</p>
+    <a class="cta-xl" href="/#lista" data-nl="antes-del-cierre">Apúntame a la newsletter <span>→</span></a>
+    <span class="cta-nota">gratis · te das de baja con un clic</span>
+  </div>
+</section>
 <section class="cierre">
   <div class="w rev">
     <h2>Todos tenían algo en común.</h2>
@@ -537,6 +557,8 @@ img{max-width:100%}
   const obsC = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { t('resultados_cierre_visto'); obsC.disconnect(); } }), { threshold: 0.3 });
   if (cierre) obsC.observe(cierre);
   document.querySelectorAll('[data-cta]').forEach(b => b.addEventListener('click', () => t('clic_diagnostico', { origen: 'resultados', boton: b.dataset.cta })));
+  document.querySelectorAll('[data-wa]').forEach(b => b.addEventListener('click', () => t('clic_whatsapp', { origen: 'resultados', boton: b.dataset.wa })));
+  document.querySelectorAll('[data-nl]').forEach(b => b.addEventListener('click', () => t('clic_newsletter', { origen: 'resultados', boton: b.dataset.nl })));
 }
 </script>
 </body>
